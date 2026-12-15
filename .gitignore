@@ -15,6 +15,13 @@ pnpm-debug.log*
 lerna-debug.log*
 
 # Development dependencies and build artifacts
+.env
+.env.*
+!.env.example
+.certs/
+*.key
+*.pem
+*.crt
 node_modules
 dist
 dist-ssr

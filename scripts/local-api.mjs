@@ -20,7 +20,9 @@ function isLocalRequest(request) {
   const remote = request.socket.remoteAddress ?? ''
   if (remote !== '::1' && !remote.startsWith('127.') && !remote.startsWith('::ffff:127.')) return false
   try {
-    const url = new URL(`http://${request.headers.host}`)
+    const protocol = request.socket.encrypted ? 'https' : 'http'
+    const host = request.headers[':authority'] ?? request.headers.host
+    const url = new URL(`${protocol}://${host}`)
     if (!['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) return false
     const origin = request.headers.origin
     return (!origin || origin === url.origin) && (request.method !== 'POST' || origin === url.origin)

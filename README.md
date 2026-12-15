@@ -4,14 +4,27 @@ Interface utilisateur construite avec React, TypeScript et Vite.
 
 ## Prérequis
 
-Node.js et npm.
+Node.js, npm et [mkcert](https://github.com/FiloSottile/mkcert) pour HTTPS local.
 
-## Démarrage
+## HTTPS local et démarrage
+
+Installez la CA locale de mkcert dans les magasins de confiance de votre machine, puis créez un certificat pour Vite :
 
 ```sh
+mkcert -install
+mkdir -p .certs
+mkcert -cert-file .certs/localhost.pem -key-file .certs/localhost-key.pem localhost 127.0.0.1 ::1
+chmod 600 .certs/localhost-key.pem
+cp "$(mkcert -CAROOT)/rootCA.pem" .certs/rootCA.pem
 npm install
 npm run dev
 ```
+
+Ouvrez l'adresse HTTPS affichée par Vite. Le backend doit lui aussi servir HTTPS avec un certificat valide pour son adresse ; consultez son README pour sa configuration. Ne copiez ni ne partagez jamais `rootCA-key.pem`.
+
+Les variables de configuration et leurs valeurs par défaut figurent dans `.env.example`. Copiez ce fichier vers `.env` si vous souhaitez les modifier ; `.env` est exclu de Git. Les variables déjà définies dans le shell ont priorité.
+
+Pour `npm run dev` et `npm run preview`, `DEV_TLS_CERT_FILE` et `DEV_TLS_KEY_FILE` remplacent les chemins du certificat et de la clé de Vite ; `API_TLS_CA_FILE` remplace `.certs/rootCA.pem`, la CA publique utilisée pour vérifier le certificat du backend. Le proxy conserve également les CA système de Node. Une CA absente ou un certificat invalide provoque une erreur : la vérification TLS n'est jamais désactivée. Le build de production ne nécessite pas ces fichiers.
 
 ## Scripts
 
@@ -27,7 +40,7 @@ Le menu permet de naviguer entre la vue d'ensemble, la planification, les perfor
 
 Sélectionnez un nageur enregistré dans la liste déroulante accessible depuis chaque espace pour charger ses temps. Changer de nageur remplace immédiatement les modifications manuelles et les sélections courantes, sans confirmation. La sélection est commune à tous les espaces ; son âge de compétition est prérempli à titre indicatif avec l'année actuelle moins son année de naissance. Vérifiez cet âge et modifiez-le dans la vue d'ensemble selon les règles de la compétition. Vous pouvez aussi y choisir « Nouveau nageur » et saisir un profil manuellement. Les modifications manuelles sont conservées uniquement en mémoire et disparaissent au rechargement. Sélectionnez le bassin et le standard à comparer; aucun temps n'est converti d'un bassin à l'autre.
 
-L'application tente d'abord l'API en lecture seule `/v1/swimmers`, `/v1/swimmers/{id}` et `/v1/swimmers/{id}/best-times`. Ces routes sont prévues mais ne sont pas encore implémentées par le service. En développement et en prévisualisation, Vite relaie ces requêtes vers `API_BASE_URL` (par défaut `http://localhost:8080`). Définissez cette variable avant `npm run dev` ou `npm run preview` pour utiliser une autre adresse. Pour un hébergement de production, configurez le serveur afin de relayer les routes `/v1/swimmers` vers l'API.
+L'application tente d'abord l'API en lecture seule `/v1/swimmers`, `/v1/swimmers/{id}` et `/v1/swimmers/{id}/best-times`. Ces routes sont prévues mais ne sont pas encore implémentées par le service. En développement et en prévisualisation, Vite relaie ces requêtes vers `API_BASE_URL` (par défaut `https://localhost:8080`). Définissez cette variable avant `npm run dev` ou `npm run preview` pour utiliser une autre adresse HTTPS. Pour un hébergement de production, configurez le serveur HTTPS afin de relayer les routes `/v1/swimmers` vers l'API en vérifiant son certificat TLS.
 
 Si l'API est indisponible ou renvoie des données invalides, l'interface signale l'échec et tente les fichiers locaux existants. Un identifiant non numérique de l'API n'a pas d'équivalent local automatique. Les métadonnées signalent les données incomplètes ou non vérifiées et la période de couverture ; une catégorie inconnue doit être choisie manuellement. Les temps de passage retenus par l'API sont identifiés et leur admissibilité doit être vérifiée. Les épreuves non prises en charge et les temps non représentables au centième sont signalés et exclus des comparaisons. La synchronisation Swimrankings reste locale.
 
@@ -45,15 +58,15 @@ Le détail de chaque épreuve indique la date du meilleur temps et son anciennet
 
 ### Synchronisation locale Swimrankings
 
-Installez Chromium une fois avec `npx playwright install chromium` (ainsi que ses dépendances système si nécessaire). Démarrez ensuite l'application avec `npm run dev`, saisissez l'identifiant Swimrankings et cliquez sur « Synchroniser ». Les données sont enregistrées dans `data/nageurs/<id>.json` et ajoutées à la liste déroulante. Utilisez « Actualiser la liste » après avoir ajouté un fichier manuellement. Vous pouvez aussi saisir un identifiant puis cliquer sur « Charger ». Le fichier contient les données synchronisées, pas les modifications manuelles ni la sélection de compétition.
+Installez Chromium une fois avec `npx playwright install chromium` (ainsi que ses dépendances système si nécessaire). Démarrez ensuite l'application avec `npm run dev`, saisissez l'identifiant Swimrankings et cliquez sur « Synchroniser ». Les données sont enregistrées dans `data/nageurs/<id>.json` par défaut et ajoutées à la liste déroulante. `SWIMMER_DATA_DIR` permet de choisir un autre répertoire, en chemin absolu, relatif à la racine du projet ou commençant par `~/` ; il doit être situé hors du projet ou dans `data/nageurs`. Redémarrez Vite après modification. Utilisez « Actualiser la liste » après avoir ajouté un fichier manuellement. Vous pouvez aussi saisir un identifiant puis cliquer sur « Charger ». Le fichier contient les données synchronisées, pas les modifications manuelles ni la sélection de compétition.
 
-Le service de synchronisation est réservé à la machine locale, lors de `npm run dev` ou `npm run preview`. Ce n'est pas une API adaptée à un hébergement public. Les fichiers contiennent des données personnelles et sont exclus de Git. Protégez l'accès à la machine et ne partagez pas ces fichiers sans autorisation.
+Le service de synchronisation est réservé à la machine locale, lors de `npm run dev` ou `npm run preview`. Les fichiers ne sont pas servis directement par Vite, mais restent accessibles via cette API locale : elle n'est pas authentifiée et ne convient pas à un hébergement public. Ne créez pas de liens symboliques vers ces données dans les fichiers publics ou le code de l'application. Le répertoire par défaut est exclu de Git ; pour un répertoire externe, vérifiez aussi son exclusion de tout autre dépôt et protégez ses permissions. Les fichiers contiennent des données personnelles : protégez l'accès à la machine et ne les partagez pas sans autorisation.
 
 Un fichier importé peut contenir uniquement les résultats d'une saison ; dans ce cas, l'interface l'indique, car ses meilleurs temps ne sont pas nécessairement les records à vie.
 
 Le [schéma des données de nageur](data/schema-nageur.md) décrit le format à utiliser pour les prochaines conversions.
 
-Swimrankings peut bloquer le navigateur automatisé, demander une connexion ou modifier sa page. En cas d'échec, l'interface affiche une erreur et le dernier fichier enregistré reste intact. Sur une machine avec affichage, lancez `SWIMRANKINGS_HEADED=1 npm run dev` pour ouvrir le navigateur et terminer vous-même toute vérification demandée. Aucun contournement de la vérification n'est effectué.
+Swimrankings peut bloquer le navigateur automatisé, demander une connexion ou modifier sa page. En cas d'échec, l'interface affiche une erreur et le dernier fichier enregistré reste intact. Sur une machine avec affichage, lancez `SWIMRANKINGS_HEADED=1 npm run dev` pour ouvrir le navigateur et terminer vous-même toute vérification demandée. Cette variable doit être définie dans le shell, pas dans `.env`. Aucun contournement de la vérification n'est effectué.
 
 ### Export JSON Swimrankings
 

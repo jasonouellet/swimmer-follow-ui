@@ -62,10 +62,35 @@ test('liste les fichiers locaux valides et signale les fichiers invalides', asyn
       swimmers: [{ id: '1', name: 'Alice' }, { id: '2', name: 'Zoé' }],
       invalidIds: ['3', '4'],
     })
+
   } finally {
     await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()))
     for (const file of ['1.json', '2.json', '3.json', '4.json', 'autre.json']) await unlink(join(directory, file))
     await rmdir(directory)
     await rmdir(root)
+  }
+})
+
+test('accepte uniquement la même origine HTTPS pour les requêtes locales chiffrées', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'swimmer-https-test-'))
+  const api = createLocalApi({ directory, getAthlete: async (id) => ({ athleteId: id }) })
+  async function request(origin, method = 'GET', url = '/api/swimmers', http2 = false) {
+    let status
+    const response = { writeHead(code) { status = code; return this }, end() {} }
+    const headers = http2 ? { ':authority': '127.0.0.1:5173', origin } : { host: '127.0.0.1:5173', origin }
+    await api({ socket: { remoteAddress: '127.0.0.1', encrypted: true }, headers, method, url }, response, () => assert.fail('route non traitée'))
+    return status
+  }
+  try {
+    assert.equal(await request('https://127.0.0.1:5173'), 200)
+    assert.equal(await request('http://127.0.0.1:5173'), 403)
+    assert.equal(await request('https://unrelated.example'), 403)
+    assert.equal(await request('https://127.0.0.1:5173', 'GET', '/api/swimmers', true), 200)
+    assert.equal(await request('https://unrelated.example', 'GET', '/api/swimmers', true), 403)
+    assert.equal(await request(undefined, 'POST', '/api/swimmers/123'), 403)
+    assert.equal(await request('https://127.0.0.1:5173', 'POST', '/api/swimmers/123'), 200)
+  } finally {
+    await unlink(join(directory, '123.json'))
+    await rmdir(directory)
   }
 })
