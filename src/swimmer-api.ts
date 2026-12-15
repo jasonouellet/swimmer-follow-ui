@@ -162,7 +162,6 @@ export async function fetchApiProfile(baseUrl: string, id: string, fetcher: type
   if (profileCoverage.sourceSyncedAt !== timesCoverage.sourceSyncedAt) warnings.add('Les dates de synchronisation du profil et des temps API ne correspondent pas.')
   const results: Results = { '25m': {}, '50m': {} }
   let ignored = 0
-  let splits = 0
   for (const item of bestTimes.data) {
     if (!isRecord(item) || typeof item.event !== 'string' || (item.course !== '25m' && item.course !== '50m') ||
         typeof item.time !== 'string' || typeof item.time_ms !== 'number' || !Number.isSafeInteger(item.time_ms) || item.time_ms <= 0 ||
@@ -176,10 +175,8 @@ export async function fetchApiProfile(baseUrl: string, id: string, fetcher: type
     }
     if (results[item.course][item.event]) throw new Error('Meilleurs temps API en double.')
     results[item.course][item.event] = { time: formatTime(item.time_ms / 10), date: item.date, ...(item.split ? { split: true, sourceEvent: item.source_event } : {}) }
-    if (item.split) splits++
   }
   if (ignored) warnings.add(`${ignored} résultat(s) API ignorés : épreuves ou précision non pris en charge.`)
-  if (splits) warnings.add(`${splits} meilleur(s) temps API proviennent de passages ; vérifiez leur admissibilité.`)
   return {
     name: profile.data.name ?? '', sex, birthYear: profile.data.birth_year,
     syncedAt: profileCoverage.sourceSyncedAt, period, results, warnings: [...warnings],

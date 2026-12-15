@@ -43,6 +43,7 @@ test('adapte les profils incomplets et les meilleurs temps sans inventer de cat�
       { event: '50m libre', course: '25m', time: '31.04', time_ms: 31040, date: '2026-01-01', meet: 'Test', split: false, source_event: null },
       { event: '100m libre', course: '50m', time: '1:01.001', time_ms: 61001, date: '2026-01-01', meet: 'Test', split: false, source_event: null },
       { event: '50m dos', course: '25m', time: '32.00', time_ms: 32000, date: '2026-01-01', meet: 'Test', split: true, source_event: '100m dos' },
+      { event: '50m dos', course: '50m', time: '33.00', time_ms: 33000, date: '2026-01-01', meet: 'Test', split: true, source_event: null },
     ], coverage, metadata })
     : json({ data: { id: 'S_1', name: null, sex: null, birth_year: null }, coverage, metadata: partial })
   const profile = await fetchApiProfile('', 'S_1', fetcher)
@@ -53,8 +54,11 @@ test('adapte les profils incomplets et les meilleurs temps sans inventer de cat�
     '50m libre': { time: '31.04', date: '2026-01-01' },
     '50m dos': { time: '32.00', date: '2026-01-01', split: true, sourceEvent: '100m dos' },
   })
-  assert.deepEqual(profile.results['50m'], {})
-  assert.match(profile.warnings.join(' '), /non vérifiées.*incomplètes.*Catégorie.*1 résultat.*1 meilleur/)
+  assert.deepEqual(profile.results['50m'], {
+    '50m dos': { time: '33.00', date: '2026-01-01', split: true, sourceEvent: null },
+  })
+  assert.match(profile.warnings.join(' '), /non vérifiées.*incomplètes.*Catégorie.*1 résultat/)
+  assert.doesNotMatch(profile.warnings.join(' '), /passage/)
 })
 
 test('refuse une pagination circulaire et des réponses de profil incohérentes', async () => {
