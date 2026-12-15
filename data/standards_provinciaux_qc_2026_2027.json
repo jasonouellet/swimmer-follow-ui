@@ -1,0 +1,2804 @@
+{
+  "source_file": "Standards provinciaux 2026-2027.pdf",
+  "titre": "Standards de qualification provinciaux 2026-2027 (Québec)",
+  "versions": {
+    "competitions_principales": "2026-08-19",
+    "mini_coupe": "2026-08-12"
+  },
+  "notes": {
+    "championnat_quebecois": "Chaque cellule contient deux temps : 'qualification' (en noir) et 'bonus' (en gris, pour les épreuves bonus)."
+  },
+  "sections": [
+    {
+      "sexe": "hommes",
+      "bassin": "25m",
+      "epreuves": {
+        "50m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "24.53",
+            "B_17_ans_plus": "27.55"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "33.64",
+            "13 ans": "31.52",
+            "14 ans": "29.64",
+            "15 ans": "28.70",
+            "16 ans": "28.00",
+            "17 ans": "27.53"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "29.17",
+              "bonus": "30.63"
+            },
+            "13 ans": {
+              "qualification": "27.41",
+              "bonus": "28.78"
+            },
+            "14 ans": {
+              "qualification": "25.88",
+              "bonus": "27.17"
+            },
+            "15 ans": {
+              "qualification": "25.17",
+              "bonus": "26.43"
+            },
+            "16 ans": {
+              "qualification": "24.53",
+              "bonus": "25.26"
+            },
+            "17 ans +": {
+              "qualification": "24.23",
+              "bonus": "24.96"
+            }
+          }
+        },
+        "100m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "53.18",
+            "B_17_ans_plus": "0:59.74"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:13.96",
+            "13 ans": "1:09.37",
+            "14 ans": "1:05.29",
+            "15 ans": "1:03.25",
+            "16 ans": "1:01.72",
+            "17 ans": "1:00.70"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:03.25",
+              "bonus": "1:06.41"
+            },
+            "13 ans": {
+              "qualification": "59.42",
+              "bonus": "1:02.39"
+            },
+            "14 ans": {
+              "qualification": "56.11",
+              "bonus": "58.91"
+            },
+            "15 ans": {
+              "qualification": "54.58",
+              "bonus": "57.31"
+            },
+            "16 ans": {
+              "qualification": "53.18",
+              "bonus": "54.77"
+            },
+            "17 ans +": {
+              "qualification": "52.54",
+              "bonus": "54.11"
+            }
+          }
+        },
+        "200m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:56.31",
+            "B_17_ans_plus": "2:10.66"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "2:41.77",
+            "13 ans": "2:31.73",
+            "14 ans": "2:22.81",
+            "15 ans": "2:18.34",
+            "16 ans": "2:15.00",
+            "17 ans": "2:12.76"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:18.34",
+              "bonus": "2:25.26"
+            },
+            "13 ans": {
+              "qualification": "2:09.98",
+              "bonus": "2:16.47"
+            },
+            "14 ans": {
+              "qualification": "2:02.72",
+              "bonus": "2:08.86"
+            },
+            "15 ans": {
+              "qualification": "1:59.38",
+              "bonus": "2:05.34"
+            },
+            "16 ans": {
+              "qualification": "1:56.31",
+              "bonus": "1:59.80"
+            },
+            "17 ans +": {
+              "qualification": "1:54.91",
+              "bonus": "1:58.36"
+            }
+          }
+        },
+        "400m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "4:14.63",
+            "B_17_ans_plus": "4:40.66"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "5:52.28",
+            "13 ans": "5:30.71",
+            "14 ans": "5:11.54",
+            "15 ans": "5:01.96",
+            "16 ans": "4:54.77",
+            "17 ans": "4:49.97"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "5:01.96",
+              "bonus": "5:11.01"
+            },
+            "13 ans": {
+              "qualification": "4:43.98",
+              "bonus": "4:52.50"
+            },
+            "14 ans": {
+              "qualification": "4:28.40",
+              "bonus": "4:36.46"
+            },
+            "15 ans": {
+              "qualification": "4:21.22",
+              "bonus": "4:29.05"
+            },
+            "16 ans": {
+              "qualification": "4:14.63",
+              "bonus": "4:22.26"
+            },
+            "17 ans +": {
+              "qualification": "4:11.63",
+              "bonus": "4:19.18"
+            }
+          }
+        },
+        "800m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "8:49.53",
+            "B_17_ans_plus": "9:48.09"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "12:12.62",
+            "13 ans": "11:27.77",
+            "14 ans": "10:47.90",
+            "15 ans": "10:27.96",
+            "16 ans": "10:13.01",
+            "17 ans": "10:03.04"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "10:27.96",
+              "bonus": "10:46.80"
+            },
+            "13 ans": {
+              "qualification": "9:50.58",
+              "bonus": "10:08.30"
+            },
+            "14 ans": {
+              "qualification": "9:18.19",
+              "bonus": "9:34.94"
+            },
+            "15 ans": {
+              "qualification": "9:03.24",
+              "bonus": "9:19.54"
+            },
+            "16 ans": {
+              "qualification": "8:49.53",
+              "bonus": "9:05.42"
+            },
+            "17 ans +": {
+              "qualification": "8:43.30",
+              "bonus": "8:59.00"
+            }
+          }
+        },
+        "1500m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "16:41.82",
+            "B_17_ans_plus": "18:32.61"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "23:06.05",
+            "13 ans": "21:41.19",
+            "14 ans": "20:25.76",
+            "15 ans": "19:48.04",
+            "16 ans": "19:19.76",
+            "17 ans": "19:00.90"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "19:48.04",
+              "bonus": "20:23.68"
+            },
+            "13 ans": {
+              "qualification": "18:37.33",
+              "bonus": "19:10.85"
+            },
+            "14 ans": {
+              "qualification": "17:36.04",
+              "bonus": "18:07.72"
+            },
+            "15 ans": {
+              "qualification": "17:07.75",
+              "bonus": "17:38.58"
+            },
+            "16 ans": {
+              "qualification": "16:41.82",
+              "bonus": "17:11.88"
+            },
+            "17 ans +": {
+              "qualification": "16:30.04",
+              "bonus": "16:59.74"
+            }
+          }
+        },
+        "50m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "28.19",
+            "B_17_ans_plus": "31.67"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "38.67",
+            "13 ans": "36.24",
+            "14 ans": "34.07",
+            "15 ans": "32.99",
+            "16 ans": "32.18",
+            "17 ans": "31.64"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "33.53",
+              "bonus": "35.21"
+            },
+            "13 ans": {
+              "qualification": "31.50",
+              "bonus": "33.08"
+            },
+            "14 ans": {
+              "qualification": "29.75",
+              "bonus": "31.23"
+            },
+            "15 ans": {
+              "qualification": "28.93",
+              "bonus": "30.38"
+            },
+            "16 ans": {
+              "qualification": "28.19",
+              "bonus": "29.04"
+            },
+            "17 ans +": {
+              "qualification": "27.85",
+              "bonus": "28.69"
+            }
+          }
+        },
+        "100m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:00.03",
+            "B_17_ans_plus": "1:07.43"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:23.49",
+            "13 ans": "1:18.31",
+            "14 ans": "1:13.70",
+            "15 ans": "1:11.40",
+            "16 ans": "1:09.67",
+            "17 ans": "1:08.52"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:11.40",
+              "bonus": "1:14.97"
+            },
+            "13 ans": {
+              "qualification": "1:07.08",
+              "bonus": "1:10.43"
+            },
+            "14 ans": {
+              "qualification": "1:03.34",
+              "bonus": "1:06.50"
+            },
+            "15 ans": {
+              "qualification": "1:01.61",
+              "bonus": "1:04.69"
+            },
+            "16 ans": {
+              "qualification": "1:00.03",
+              "bonus": "1:01.83"
+            },
+            "17 ans +": {
+              "qualification": "59.31",
+              "bonus": "1:01.09"
+            }
+          }
+        },
+        "200m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:14.03",
+            "B_17_ans_plus": "2:27.73"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:05.43",
+            "13 ans": "2:54.08",
+            "14 ans": "2:43.99",
+            "15 ans": "2:38.94",
+            "16 ans": "2:35.16",
+            "17 ans": "2:32.64"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:38.94",
+              "bonus": "2:46.89"
+            },
+            "13 ans": {
+              "qualification": "2:29.48",
+              "bonus": "2:36.96"
+            },
+            "14 ans": {
+              "qualification": "2:21.28",
+              "bonus": "2:28.35"
+            },
+            "15 ans": {
+              "qualification": "2:17.50",
+              "bonus": "2:24.37"
+            },
+            "16 ans": {
+              "qualification": "2:14.03",
+              "bonus": "2:18.05"
+            },
+            "17 ans +": {
+              "qualification": "2:12.45",
+              "bonus": "2:16.43"
+            }
+          }
+        },
+        "50m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "31.00",
+            "B_17_ans_plus": "34.82"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "42.52",
+            "13 ans": "39.84",
+            "14 ans": "37.46",
+            "15 ans": "36.27",
+            "16 ans": "35.38",
+            "17 ans": "34.79"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "36.87",
+              "bonus": "38.71"
+            },
+            "13 ans": {
+              "qualification": "34.64",
+              "bonus": "36.37"
+            },
+            "14 ans": {
+              "qualification": "32.71",
+              "bonus": "34.34"
+            },
+            "15 ans": {
+              "qualification": "31.81",
+              "bonus": "33.41"
+            },
+            "16 ans": {
+              "qualification": "31.00",
+              "bonus": "31.93"
+            },
+            "17 ans +": {
+              "qualification": "30.63",
+              "bonus": "31.54"
+            }
+          }
+        },
+        "100m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:07.36",
+            "B_17_ans_plus": "1:15.67"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:33.68",
+            "13 ans": "1:27.87",
+            "14 ans": "1:22.70",
+            "15 ans": "1:20.12",
+            "16 ans": "1:18.18",
+            "17 ans": "1:16.89"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:20.12",
+              "bonus": "1:24.12"
+            },
+            "13 ans": {
+              "qualification": "1:15.27",
+              "bonus": "1:19.03"
+            },
+            "14 ans": {
+              "qualification": "1:11.07",
+              "bonus": "1:14.62"
+            },
+            "15 ans": {
+              "qualification": "1:09.13",
+              "bonus": "1:12.59"
+            },
+            "16 ans": {
+              "qualification": "1:07.36",
+              "bonus": "1:09.38"
+            },
+            "17 ans +": {
+              "qualification": "1:06.55",
+              "bonus": "1:08.55"
+            }
+          }
+        },
+        "200m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:31.18",
+            "B_17_ans_plus": "2:46.64"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:29.16",
+            "13 ans": "3:16.36",
+            "14 ans": "3:04.97",
+            "15 ans": "2:59.28",
+            "16 ans": "2:55.01",
+            "17 ans": "2:52.17"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:59.28",
+              "bonus": "3:08.24"
+            },
+            "13 ans": {
+              "qualification": "2:48.61",
+              "bonus": "2:57.04"
+            },
+            "14 ans": {
+              "qualification": "2:39.36",
+              "bonus": "2:47.33"
+            },
+            "15 ans": {
+              "qualification": "2:35.09",
+              "bonus": "2:42.85"
+            },
+            "16 ans": {
+              "qualification": "2:31.18",
+              "bonus": "2:35.71"
+            },
+            "17 ans +": {
+              "qualification": "2:29.40",
+              "bonus": "2:33.88"
+            }
+          }
+        },
+        "50m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "26.15",
+            "B_17_ans_plus": "29.38"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "35.87",
+            "13 ans": "33.62",
+            "14 ans": "31.61",
+            "15 ans": "30.61",
+            "16 ans": "29.85",
+            "17 ans": "29.35"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "31.11",
+              "bonus": "32.66"
+            },
+            "13 ans": {
+              "qualification": "29.23",
+              "bonus": "30.69"
+            },
+            "14 ans": {
+              "qualification": "27.60",
+              "bonus": "28.98"
+            },
+            "15 ans": {
+              "qualification": "26.84",
+              "bonus": "28.19"
+            },
+            "16 ans": {
+              "qualification": "26.15",
+              "bonus": "26.94"
+            },
+            "17 ans +": {
+              "qualification": "25.84",
+              "bonus": "26.62"
+            }
+          }
+        },
+        "100m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "58.91",
+            "B_17_ans_plus": "1:04.40"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:21.94",
+            "13 ans": "1:16.85",
+            "14 ans": "1:12.33",
+            "15 ans": "1:10.07",
+            "16 ans": "1:08.38",
+            "17 ans": "1:07.25"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:10.07",
+              "bonus": "1:13.57"
+            },
+            "13 ans": {
+              "qualification": "1:05.83",
+              "bonus": "1:09.12"
+            },
+            "14 ans": {
+              "qualification": "1:02.16",
+              "bonus": "1:05.27"
+            },
+            "15 ans": {
+              "qualification": "1:00.46",
+              "bonus": "1:03.49"
+            },
+            "16 ans": {
+              "qualification": "58.91",
+              "bonus": "1:00.68"
+            },
+            "17 ans +": {
+              "qualification": "58.20",
+              "bonus": "59.95"
+            }
+          }
+        },
+        "200m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:16.89",
+            "B_17_ans_plus": "2:26.84"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:09.39",
+            "13 ans": "2:57.79",
+            "14 ans": "2:47.49",
+            "15 ans": "2:42.33",
+            "16 ans": "2:38.47",
+            "17 ans": "2:35.89"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:42.33",
+              "bonus": "2:50.45"
+            },
+            "13 ans": {
+              "qualification": "2:32.67",
+              "bonus": "2:40.30"
+            },
+            "14 ans": {
+              "qualification": "2:24.30",
+              "bonus": "2:31.51"
+            },
+            "15 ans": {
+              "qualification": "2:20.43",
+              "bonus": "2:27.45"
+            },
+            "16 ans": {
+              "qualification": "2:16.89",
+              "bonus": "2:20.99"
+            },
+            "17 ans +": {
+              "qualification": "2:15.28",
+              "bonus": "2:19.34"
+            }
+          }
+        },
+        "200m QNI": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:12.03",
+            "B_17_ans_plus": "2:28.32"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:03.63",
+            "13 ans": "2:52.24",
+            "14 ans": "2:42.10",
+            "15 ans": "2:37.04",
+            "16 ans": "2:33.24",
+            "17 ans": "2:30.71"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:37.04",
+              "bonus": "2:44.89"
+            },
+            "13 ans": {
+              "qualification": "2:27.54",
+              "bonus": "2:34.92"
+            },
+            "14 ans": {
+              "qualification": "2:19.31",
+              "bonus": "2:26.27"
+            },
+            "15 ans": {
+              "qualification": "2:15.51",
+              "bonus": "2:22.28"
+            },
+            "16 ans": {
+              "qualification": "2:12.03",
+              "bonus": "2:15.99"
+            },
+            "17 ans +": {
+              "qualification": "2:10.44",
+              "bonus": "2:14.36"
+            }
+          }
+        },
+        "400m QNI": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "4:49.69",
+            "B_17_ans_plus": "5:19.30"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "6:40.79",
+            "13 ans": "6:16.25",
+            "14 ans": "5:54.44",
+            "15 ans": "5:43.54",
+            "16 ans": "5:35.36",
+            "17 ans": "5:29.90"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "5:43.54",
+              "bonus": "5:53.84"
+            },
+            "13 ans": {
+              "qualification": "5:23.09",
+              "bonus": "5:32.78"
+            },
+            "14 ans": {
+              "qualification": "5:05.36",
+              "bonus": "5:14.53"
+            },
+            "15 ans": {
+              "qualification": "4:57.19",
+              "bonus": "5:06.10"
+            },
+            "16 ans": {
+              "qualification": "4:49.69",
+              "bonus": "4:58.38"
+            },
+            "17 ans +": {
+              "qualification": "4:46.28",
+              "bonus": "4:54.87"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sexe": "hommes",
+      "bassin": "50m",
+      "epreuves": {
+        "50m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "25.28",
+            "B_17_ans_plus": "28.40"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "34.68",
+            "13 ans": "32.50",
+            "14 ans": "30.56",
+            "15 ans": "29.59",
+            "16 ans": "28.86",
+            "17 ans": "28.38"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "30.07",
+              "bonus": "31.58"
+            },
+            "13 ans": {
+              "qualification": "28.26",
+              "bonus": "29.67"
+            },
+            "14 ans": {
+              "qualification": "26.68",
+              "bonus": "28.01"
+            },
+            "15 ans": {
+              "qualification": "25.95",
+              "bonus": "27.25"
+            },
+            "16 ans": {
+              "qualification": "25.28",
+              "bonus": "26.04"
+            },
+            "17 ans +": {
+              "qualification": "24.98",
+              "bonus": "25.73"
+            }
+          }
+        },
+        "100m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "54.82",
+            "B_17_ans_plus": "1:01.58"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:16.25",
+            "13 ans": "1:11.52",
+            "14 ans": "1:07.31",
+            "15 ans": "1:05.21",
+            "16 ans": "1:03.63",
+            "17 ans": "1:02.58"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:05.21",
+              "bonus": "1:08.47"
+            },
+            "13 ans": {
+              "qualification": "1:01.26",
+              "bonus": "1:04.33"
+            },
+            "14 ans": {
+              "qualification": "57.84",
+              "bonus": "1:00.74"
+            },
+            "15 ans": {
+              "qualification": "56.27",
+              "bonus": "59.08"
+            },
+            "16 ans": {
+              "qualification": "54.82",
+              "bonus": "56.47"
+            },
+            "17 ans +": {
+              "qualification": "54.16",
+              "bonus": "55.79"
+            }
+          }
+        },
+        "200m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:59.91",
+            "B_17_ans_plus": "2:14.70"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "2:46.77",
+            "13 ans": "2:36.42",
+            "14 ans": "2:27.22",
+            "15 ans": "2:22.62",
+            "16 ans": "2:19.17",
+            "17 ans": "2:16.87"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:22.62",
+              "bonus": "2:29.75"
+            },
+            "13 ans": {
+              "qualification": "2:13.99",
+              "bonus": "2:20.69"
+            },
+            "14 ans": {
+              "qualification": "2:06.52",
+              "bonus": "2:12.84"
+            },
+            "15 ans": {
+              "qualification": "2:03.07",
+              "bonus": "2:09.22"
+            },
+            "16 ans": {
+              "qualification": "1:59.91",
+              "bonus": "2:03.50"
+            },
+            "17 ans +": {
+              "qualification": "1:58.47",
+              "bonus": "2:02.02"
+            }
+          }
+        },
+        "400m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "4:22.50",
+            "B_17_ans_plus": "4:49.34"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "6:03.18",
+            "13 ans": "5:40.94",
+            "14 ans": "5:21.18",
+            "15 ans": "5:11.29",
+            "16 ans": "5:03.88",
+            "17 ans": "4:58.94"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "5:11.29",
+              "bonus": "5:20.63"
+            },
+            "13 ans": {
+              "qualification": "4:52.76",
+              "bonus": "5:01.55"
+            },
+            "14 ans": {
+              "qualification": "4:36.71",
+              "bonus": "4:45.01"
+            },
+            "15 ans": {
+              "qualification": "4:29.29",
+              "bonus": "4:37.37"
+            },
+            "16 ans": {
+              "qualification": "4:22.50",
+              "bonus": "4:30.38"
+            },
+            "17 ans +": {
+              "qualification": "4:19.41",
+              "bonus": "4:27.19"
+            }
+          }
+        },
+        "800m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "9:05.91",
+            "B_17_ans_plus": "10:06.28"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "12:35.28",
+            "13 ans": "11:49.04",
+            "14 ans": "11:07.94",
+            "15 ans": "10:47.39",
+            "16 ans": "10:31.97",
+            "17 ans": "10:21.70"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "10:47.39",
+              "bonus": "11:06.81"
+            },
+            "13 ans": {
+              "qualification": "10:08.85",
+              "bonus": "10:27.12"
+            },
+            "14 ans": {
+              "qualification": "9:35.45",
+              "bonus": "9:52.72"
+            },
+            "15 ans": {
+              "qualification": "9:20.04",
+              "bonus": "9:36.84"
+            },
+            "16 ans": {
+              "qualification": "9:05.91",
+              "bonus": "9:22.29"
+            },
+            "17 ans +": {
+              "qualification": "8:59.49",
+              "bonus": "9:15.67"
+            }
+          }
+        },
+        "1500m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "17:12.81",
+            "B_17_ans_plus": "19:07.02"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "23:48.92",
+            "13 ans": "22:21.43",
+            "14 ans": "21:03.67",
+            "15 ans": "20:24.79",
+            "16 ans": "19:55.63",
+            "17 ans": "19:36.18"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "20:24.79",
+              "bonus": "21:01.53"
+            },
+            "13 ans": {
+              "qualification": "19:11.88",
+              "bonus": "19:46.44"
+            },
+            "14 ans": {
+              "qualification": "18:08.70",
+              "bonus": "18:41.36"
+            },
+            "15 ans": {
+              "qualification": "17:39.54",
+              "bonus": "18:11.32"
+            },
+            "16 ans": {
+              "qualification": "17:12.81",
+              "bonus": "17:43.79"
+            },
+            "17 ans +": {
+              "qualification": "17:00.66",
+              "bonus": "17:31.28"
+            }
+          }
+        },
+        "50m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "29.06",
+            "B_17_ans_plus": "32.65"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "39.87",
+            "13 ans": "37.36",
+            "14 ans": "35.13",
+            "15 ans": "34.01",
+            "16 ans": "33.17",
+            "17 ans": "32.62"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "34.57",
+              "bonus": "36.30"
+            },
+            "13 ans": {
+              "qualification": "32.48",
+              "bonus": "34.10"
+            },
+            "14 ans": {
+              "qualification": "30.67",
+              "bonus": "32.20"
+            },
+            "15 ans": {
+              "qualification": "29.83",
+              "bonus": "31.32"
+            },
+            "16 ans": {
+              "qualification": "29.06",
+              "bonus": "29.93"
+            },
+            "17 ans +": {
+              "qualification": "28.71",
+              "bonus": "29.58"
+            }
+          }
+        },
+        "100m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:01.88",
+            "B_17_ans_plus": "1:09.52"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:26.07",
+            "13 ans": "1:20.73",
+            "14 ans": "1:15.98",
+            "15 ans": "1:13.61",
+            "16 ans": "1:11.83",
+            "17 ans": "1:10.64"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:13.61",
+              "bonus": "1:17.29"
+            },
+            "13 ans": {
+              "qualification": "1:09.15",
+              "bonus": "1:12.61"
+            },
+            "14 ans": {
+              "qualification": "1:05.30",
+              "bonus": "1:08.56"
+            },
+            "15 ans": {
+              "qualification": "1:03.52",
+              "bonus": "1:06.69"
+            },
+            "16 ans": {
+              "qualification": "1:01.88",
+              "bonus": "1:03.74"
+            },
+            "17 ans +": {
+              "qualification": "1:01.14",
+              "bonus": "1:02.98"
+            }
+          }
+        },
+        "200m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:18.18",
+            "B_17_ans_plus": "2:32.30"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:11.17",
+            "13 ans": "2:59.47",
+            "14 ans": "2:49.06",
+            "15 ans": "2:43.86",
+            "16 ans": "2:39.96",
+            "17 ans": "2:37.36"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:43.86",
+              "bonus": "2:52.05"
+            },
+            "13 ans": {
+              "qualification": "2:34.11",
+              "bonus": "2:41.81"
+            },
+            "14 ans": {
+              "qualification": "2:25.65",
+              "bonus": "2:32.94"
+            },
+            "15 ans": {
+              "qualification": "2:21.75",
+              "bonus": "2:28.84"
+            },
+            "16 ans": {
+              "qualification": "2:18.18",
+              "bonus": "2:22.32"
+            },
+            "17 ans +": {
+              "qualification": "2:16.55",
+              "bonus": "2:20.65"
+            }
+          }
+        },
+        "50m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "31.96",
+            "B_17_ans_plus": "35.90"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "43.83",
+            "13 ans": "41.07",
+            "14 ans": "38.62",
+            "15 ans": "37.40",
+            "16 ans": "36.48",
+            "17 ans": "35.86"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "38.01",
+              "bonus": "39.91"
+            },
+            "13 ans": {
+              "qualification": "35.71",
+              "bonus": "37.50"
+            },
+            "14 ans": {
+              "qualification": "33.72",
+              "bonus": "35.40"
+            },
+            "15 ans": {
+              "qualification": "32.80",
+              "bonus": "34.44"
+            },
+            "16 ans": {
+              "qualification": "31.96",
+              "bonus": "32.91"
+            },
+            "17 ans +": {
+              "qualification": "31.57",
+              "bonus": "32.52"
+            }
+          }
+        },
+        "100m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:09.44",
+            "B_17_ans_plus": "1:18.01"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:36.58",
+            "13 ans": "1:30.59",
+            "14 ans": "1:25.26",
+            "15 ans": "1:22.59",
+            "16 ans": "1:20.60",
+            "17 ans": "1:19.26"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:22.59",
+              "bonus": "1:26.72"
+            },
+            "13 ans": {
+              "qualification": "1:17.60",
+              "bonus": "1:21.48"
+            },
+            "14 ans": {
+              "qualification": "1:13.27",
+              "bonus": "1:16.93"
+            },
+            "15 ans": {
+              "qualification": "1:11.27",
+              "bonus": "1:14.83"
+            },
+            "16 ans": {
+              "qualification": "1:09.44",
+              "bonus": "1:11.52"
+            },
+            "17 ans +": {
+              "qualification": "1:08.61",
+              "bonus": "1:10.67"
+            }
+          }
+        },
+        "200m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:35.85",
+            "B_17_ans_plus": "2:51.79"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:35.63",
+            "13 ans": "3:22.43",
+            "14 ans": "3:10.69",
+            "15 ans": "3:04.83",
+            "16 ans": "3:00.42",
+            "17 ans": "2:57.49"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "3:04.83",
+              "bonus": "3:14.07"
+            },
+            "13 ans": {
+              "qualification": "2:53.82",
+              "bonus": "3:02.52"
+            },
+            "14 ans": {
+              "qualification": "2:44.29",
+              "bonus": "2:52.50"
+            },
+            "15 ans": {
+              "qualification": "2:39.89",
+              "bonus": "2:47.88"
+            },
+            "16 ans": {
+              "qualification": "2:35.85",
+              "bonus": "2:40.53"
+            },
+            "17 ans +": {
+              "qualification": "2:34.02",
+              "bonus": "2:38.64"
+            }
+          }
+        },
+        "50m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "26.96",
+            "B_17_ans_plus": "30.29"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "36.98",
+            "13 ans": "34.66",
+            "14 ans": "32.59",
+            "15 ans": "31.55",
+            "16 ans": "30.78",
+            "17 ans": "30.26"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "32.07",
+              "bonus": "33.67"
+            },
+            "13 ans": {
+              "qualification": "30.13",
+              "bonus": "31.64"
+            },
+            "14 ans": {
+              "qualification": "28.45",
+              "bonus": "29.87"
+            },
+            "15 ans": {
+              "qualification": "27.67",
+              "bonus": "29.06"
+            },
+            "16 ans": {
+              "qualification": "26.96",
+              "bonus": "27.77"
+            },
+            "17 ans +": {
+              "qualification": "26.64",
+              "bonus": "27.44"
+            }
+          }
+        },
+        "100m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:00.73",
+            "B_17_ans_plus": "1:06.40"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:24.47",
+            "13 ans": "1:19.23",
+            "14 ans": "1:14.57",
+            "15 ans": "1:12.24",
+            "16 ans": "1:10.49",
+            "17 ans": "1:09.33"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:12.24",
+              "bonus": "1:15.85"
+            },
+            "13 ans": {
+              "qualification": "1:07.87",
+              "bonus": "1:11.26"
+            },
+            "14 ans": {
+              "qualification": "1:04.08",
+              "bonus": "1:07.29"
+            },
+            "15 ans": {
+              "qualification": "1:02.33",
+              "bonus": "1:05.45"
+            },
+            "16 ans": {
+              "qualification": "1:00.73",
+              "bonus": "1:02.55"
+            },
+            "17 ans +": {
+              "qualification": "1:00.00",
+              "bonus": "1:01.80"
+            }
+          }
+        },
+        "200m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:21.12",
+            "B_17_ans_plus": "2:31.38"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:15.25",
+            "13 ans": "3:03.29",
+            "14 ans": "2:52.67",
+            "15 ans": "2:47.35",
+            "16 ans": "2:43.37",
+            "17 ans": "2:40.71"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:47.35",
+              "bonus": "2:55.72"
+            },
+            "13 ans": {
+              "qualification": "2:37.39",
+              "bonus": "2:45.26"
+            },
+            "14 ans": {
+              "qualification": "2:28.76",
+              "bonus": "2:36.20"
+            },
+            "15 ans": {
+              "qualification": "2:24.77",
+              "bonus": "2:32.01"
+            },
+            "16 ans": {
+              "qualification": "2:21.12",
+              "bonus": "2:25.36"
+            },
+            "17 ans +": {
+              "qualification": "2:19.46",
+              "bonus": "2:23.65"
+            }
+          }
+        },
+        "200m QNI": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:16.11",
+            "B_17_ans_plus": "2:32.90"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:09.31",
+            "13 ans": "2:57.56",
+            "14 ans": "2:47.12",
+            "15 ans": "2:41.90",
+            "16 ans": "2:37.98",
+            "17 ans": "2:35.37"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:41.90",
+              "bonus": "2:49.99"
+            },
+            "13 ans": {
+              "qualification": "2:32.10",
+              "bonus": "2:39.71"
+            },
+            "14 ans": {
+              "qualification": "2:23.62",
+              "bonus": "2:30.80"
+            },
+            "15 ans": {
+              "qualification": "2:19.70",
+              "bonus": "2:26.68"
+            },
+            "16 ans": {
+              "qualification": "2:16.11",
+              "bonus": "2:20.19"
+            },
+            "17 ans +": {
+              "qualification": "2:14.48",
+              "bonus": "2:18.51"
+            }
+          }
+        },
+        "400m QNI": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "4:58.65",
+            "B_17_ans_plus": "5:29.18"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "6:53.19",
+            "13 ans": "6:27.89",
+            "14 ans": "6:05.40",
+            "15 ans": "5:54.16",
+            "16 ans": "5:45.73",
+            "17 ans": "5:40.11"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "5:54.16",
+              "bonus": "6:04.78"
+            },
+            "13 ans": {
+              "qualification": "5:33.08",
+              "bonus": "5:43.07"
+            },
+            "14 ans": {
+              "qualification": "5:14.81",
+              "bonus": "5:24.25"
+            },
+            "15 ans": {
+              "qualification": "5:06.38",
+              "bonus": "5:15.57"
+            },
+            "16 ans": {
+              "qualification": "4:58.65",
+              "bonus": "5:07.61"
+            },
+            "17 ans +": {
+              "qualification": "4:55.13",
+              "bonus": "5:03.99"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sexe": "femmes",
+      "bassin": "25m",
+      "epreuves": {
+        "50m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "26.47",
+            "B_17_ans_plus": "30.55"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "35.47",
+            "13 ans": "33.39",
+            "14 ans": "32.08",
+            "15 ans": "31.56",
+            "16 ans": "31.04",
+            "17 ans": "30.52"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "29.47",
+              "bonus": "30.95"
+            },
+            "13 ans": {
+              "qualification": "28.17",
+              "bonus": "29.58"
+            },
+            "14 ans": {
+              "qualification": "27.32",
+              "bonus": "28.69"
+            },
+            "15 ans": {
+              "qualification": "26.93",
+              "bonus": "28.28"
+            },
+            "16 ans": {
+              "qualification": "26.47",
+              "bonus": "27.27"
+            },
+            "17 ans +": {
+              "qualification": "26.28",
+              "bonus": "27.07"
+            }
+          }
+        },
+        "100m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "58.08",
+            "B_17_ans_plus": "1:05.72"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:17.44",
+            "13 ans": "1:12.95",
+            "14 ans": "1:10.14",
+            "15 ans": "1:09.02",
+            "16 ans": "1:07.90",
+            "17 ans": "1:06.78"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:04.53",
+              "bonus": "1:07.76"
+            },
+            "13 ans": {
+              "qualification": "1:01.73",
+              "bonus": "1:04.81"
+            },
+            "14 ans": {
+              "qualification": "59.90",
+              "bonus": "1:02.90"
+            },
+            "15 ans": {
+              "qualification": "59.06",
+              "bonus": "1:02.01"
+            },
+            "16 ans": {
+              "qualification": "58.08",
+              "bonus": "59.82"
+            },
+            "17 ans +": {
+              "qualification": "57.66",
+              "bonus": "59.39"
+            }
+          }
+        },
+        "200m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:06.11",
+            "B_17_ans_plus": "2:22.70"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "2:48.15",
+            "13 ans": "2:38.40",
+            "14 ans": "2:32.31",
+            "15 ans": "2:29.87",
+            "16 ans": "2:27.43",
+            "17 ans": "2:25.00"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:20.12",
+              "bonus": "2:27.13"
+            },
+            "13 ans": {
+              "qualification": "2:14.03",
+              "bonus": "2:20.73"
+            },
+            "14 ans": {
+              "qualification": "2:10.07",
+              "bonus": "2:16.57"
+            },
+            "15 ans": {
+              "qualification": "2:08.24",
+              "bonus": "2:14.65"
+            },
+            "16 ans": {
+              "qualification": "2:06.11",
+              "bonus": "2:09.89"
+            },
+            "17 ans +": {
+              "qualification": "2:05.20",
+              "bonus": "2:08.95"
+            }
+          }
+        },
+        "400m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "4:33.29",
+            "B_17_ans_plus": "5:03.37"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "6:02.66",
+            "13 ans": "5:41.94",
+            "14 ans": "5:28.99",
+            "15 ans": "5:23.81",
+            "16 ans": "5:18.62",
+            "17 ans": "5:13.44"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "5:03.08",
+              "bonus": "5:12.17"
+            },
+            "13 ans": {
+              "qualification": "4:50.13",
+              "bonus": "4:58.83"
+            },
+            "14 ans": {
+              "qualification": "4:41.71",
+              "bonus": "4:50.16"
+            },
+            "15 ans": {
+              "qualification": "4:37.83",
+              "bonus": "4:46.16"
+            },
+            "16 ans": {
+              "qualification": "4:33.29",
+              "bonus": "4:41.49"
+            },
+            "17 ans +": {
+              "qualification": "4:31.35",
+              "bonus": "4:39.49"
+            }
+          }
+        },
+        "800m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "9:23.11",
+            "B_17_ans_plus": "10:29.82"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "12:27.25",
+            "13 ans": "11:44.55",
+            "14 ans": "11:17.86",
+            "15 ans": "11:07.19",
+            "16 ans": "10:56.51",
+            "17 ans": "10:45.84"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "10:24.49",
+              "bonus": "10:43.22"
+            },
+            "13 ans": {
+              "qualification": "9:57.80",
+              "bonus": "10:15.73"
+            },
+            "14 ans": {
+              "qualification": "9:40.45",
+              "bonus": "9:57.87"
+            },
+            "15 ans": {
+              "qualification": "9:32.45",
+              "bonus": "9:49.62"
+            },
+            "16 ans": {
+              "qualification": "9:23.11",
+              "bonus": "9:40.00"
+            },
+            "17 ans +": {
+              "qualification": "9:19.10",
+              "bonus": "9:35.88"
+            }
+          }
+        },
+        "1500m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "18:02.89",
+            "B_17_ans_plus": "20:11.20"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "23:57.01",
+            "13 ans": "22:34.90",
+            "14 ans": "21:43.58",
+            "15 ans": "21:23.05",
+            "16 ans": "21:02.52",
+            "17 ans": "20:41.99"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "20:00.93",
+              "bonus": "20:36.96"
+            },
+            "13 ans": {
+              "qualification": "19:09.61",
+              "bonus": "19:44.10"
+            },
+            "14 ans": {
+              "qualification": "18:36.25",
+              "bonus": "19:09.74"
+            },
+            "15 ans": {
+              "qualification": "18:20.86",
+              "bonus": "18:53.88"
+            },
+            "16 ans": {
+              "qualification": "18:02.89",
+              "bonus": "18:35.38"
+            },
+            "17 ans +": {
+              "qualification": "17:55.19",
+              "bonus": "18:27.45"
+            }
+          }
+        },
+        "50m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "30.18",
+            "B_17_ans_plus": "34.82"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "40.44",
+            "13 ans": "38.06",
+            "14 ans": "36.57",
+            "15 ans": "35.98",
+            "16 ans": "35.38",
+            "17 ans": "34.79"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "33.60",
+              "bonus": "35.28"
+            },
+            "13 ans": {
+              "qualification": "32.11",
+              "bonus": "33.72"
+            },
+            "14 ans": {
+              "qualification": "31.15",
+              "bonus": "32.70"
+            },
+            "15 ans": {
+              "qualification": "30.70",
+              "bonus": "32.23"
+            },
+            "16 ans": {
+              "qualification": "30.18",
+              "bonus": "31.08"
+            },
+            "17 ans +": {
+              "qualification": "29.96",
+              "bonus": "30.85"
+            }
+          }
+        },
+        "100m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:05.31",
+            "B_17_ans_plus": "1:13.89"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:27.07",
+            "13 ans": "1:22.03",
+            "14 ans": "1:18.87",
+            "15 ans": "1:17.61",
+            "16 ans": "1:16.35",
+            "17 ans": "1:15.09"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:12.56",
+              "bonus": "1:16.19"
+            },
+            "13 ans": {
+              "qualification": "1:09.41",
+              "bonus": "1:12.88"
+            },
+            "14 ans": {
+              "qualification": "1:07.36",
+              "bonus": "1:10.72"
+            },
+            "15 ans": {
+              "qualification": "1:06.41",
+              "bonus": "1:09.73"
+            },
+            "16 ans": {
+              "qualification": "1:05.31",
+              "bonus": "1:07.26"
+            },
+            "17 ans +": {
+              "qualification": "1:04.83",
+              "bonus": "1:06.78"
+            }
+          }
+        },
+        "200m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:24.21",
+            "B_17_ans_plus": "2:40.08"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:11.37",
+            "13 ans": "3:00.43",
+            "14 ans": "2:53.60",
+            "15 ans": "2:50.87",
+            "16 ans": "2:48.13",
+            "17 ans": "2:45.40"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:39.93",
+              "bonus": "2:47.93"
+            },
+            "13 ans": {
+              "qualification": "2:33.10",
+              "bonus": "2:40.75"
+            },
+            "14 ans": {
+              "qualification": "2:28.65",
+              "bonus": "2:36.09"
+            },
+            "15 ans": {
+              "qualification": "2:26.60",
+              "bonus": "2:33.93"
+            },
+            "16 ans": {
+              "qualification": "2:24.21",
+              "bonus": "2:28.54"
+            },
+            "17 ans +": {
+              "qualification": "2:23.19",
+              "bonus": "2:27.48"
+            }
+          }
+        },
+        "50m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "33.60",
+            "B_17_ans_plus": "38.77"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "45.02",
+            "13 ans": "42.37",
+            "14 ans": "40.72",
+            "15 ans": "40.06",
+            "16 ans": "39.39",
+            "17 ans": "38.73"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "37.41",
+              "bonus": "39.28"
+            },
+            "13 ans": {
+              "qualification": "35.75",
+              "bonus": "37.54"
+            },
+            "14 ans": {
+              "qualification": "34.68",
+              "bonus": "36.41"
+            },
+            "15 ans": {
+              "qualification": "34.18",
+              "bonus": "35.89"
+            },
+            "16 ans": {
+              "qualification": "33.60",
+              "bonus": "34.61"
+            },
+            "17 ans +": {
+              "qualification": "33.35",
+              "bonus": "34.35"
+            }
+          }
+        },
+        "100m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:15.21",
+            "B_17_ans_plus": "1:24.05"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:39.04",
+            "13 ans": "1:33.30",
+            "14 ans": "1:30.83",
+            "15 ans": "1:29.38",
+            "16 ans": "1:27.92",
+            "17 ans": "1:26.47"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:22.53",
+              "bonus": "1:26.66"
+            },
+            "13 ans": {
+              "qualification": "1:18.94",
+              "bonus": "1:22.89"
+            },
+            "14 ans": {
+              "qualification": "1:17.57",
+              "bonus": "1:21.45"
+            },
+            "15 ans": {
+              "qualification": "1:16.48",
+              "bonus": "1:20.30"
+            },
+            "16 ans": {
+              "qualification": "1:15.21",
+              "bonus": "1:17.46"
+            },
+            "17 ans +": {
+              "qualification": "1:14.66",
+              "bonus": "1:16.90"
+            }
+          }
+        },
+        "200m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:46.58",
+            "B_17_ans_plus": "3:02.63"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:38.32",
+            "13 ans": "3:25.85",
+            "14 ans": "3:20.53",
+            "15 ans": "3:17.38",
+            "16 ans": "3:14.22",
+            "17 ans": "3:11.06"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "3:02.46",
+              "bonus": "3:11.58"
+            },
+            "13 ans": {
+              "qualification": "2:54.66",
+              "bonus": "3:03.39"
+            },
+            "14 ans": {
+              "qualification": "2:51.72",
+              "bonus": "3:00.30"
+            },
+            "15 ans": {
+              "qualification": "2:49.35",
+              "bonus": "2:57.82"
+            },
+            "16 ans": {
+              "qualification": "2:46.58",
+              "bonus": "2:51.58"
+            },
+            "17 ans +": {
+              "qualification": "2:45.40",
+              "bonus": "2:50.36"
+            }
+          }
+        },
+        "50m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "28.28",
+            "B_17_ans_plus": "32.63"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "37.90",
+            "13 ans": "35.67",
+            "14 ans": "34.27",
+            "15 ans": "33.72",
+            "16 ans": "33.16",
+            "17 ans": "32.60"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "31.49",
+              "bonus": "33.06"
+            },
+            "13 ans": {
+              "qualification": "30.09",
+              "bonus": "31.60"
+            },
+            "14 ans": {
+              "qualification": "29.19",
+              "bonus": "30.65"
+            },
+            "15 ans": {
+              "qualification": "28.77",
+              "bonus": "30.21"
+            },
+            "16 ans": {
+              "qualification": "28.28",
+              "bonus": "29.13"
+            },
+            "17 ans +": {
+              "qualification": "28.07",
+              "bonus": "28.92"
+            }
+          }
+        },
+        "100m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:05.19",
+            "B_17_ans_plus": "1:11.79"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:26.92",
+            "13 ans": "1:21.88",
+            "14 ans": "1:18.73",
+            "15 ans": "1:17.47",
+            "16 ans": "1:16.21",
+            "17 ans": "1:14.95"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:12.43",
+              "bonus": "1:16.06"
+            },
+            "13 ans": {
+              "qualification": "1:09.28",
+              "bonus": "1:12.75"
+            },
+            "14 ans": {
+              "qualification": "1:07.24",
+              "bonus": "1:10.60"
+            },
+            "15 ans": {
+              "qualification": "1:06.29",
+              "bonus": "1:09.61"
+            },
+            "16 ans": {
+              "qualification": "1:05.19",
+              "bonus": "1:07.15"
+            },
+            "17 ans +": {
+              "qualification": "1:04.72",
+              "bonus": "1:06.66"
+            }
+          }
+        },
+        "200m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:28.79",
+            "B_17_ans_plus": "2:40.73"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:17.44",
+            "13 ans": "3:06.16",
+            "14 ans": "2:59.11",
+            "15 ans": "2:56.29",
+            "16 ans": "2:53.47",
+            "17 ans": "2:50.65"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:45.01",
+              "bonus": "2:53.26"
+            },
+            "13 ans": {
+              "qualification": "2:37.96",
+              "bonus": "2:45.85"
+            },
+            "14 ans": {
+              "qualification": "2:33.37",
+              "bonus": "2:41.04"
+            },
+            "15 ans": {
+              "qualification": "2:31.26",
+              "bonus": "2:38.82"
+            },
+            "16 ans": {
+              "qualification": "2:28.79",
+              "bonus": "2:33.25"
+            },
+            "17 ans +": {
+              "qualification": "2:27.73",
+              "bonus": "2:32.16"
+            }
+          }
+        },
+        "200m QNI": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:22.96",
+            "B_17_ans_plus": "2:41.77"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:10.62",
+            "13 ans": "2:59.57",
+            "14 ans": "2:52.66",
+            "15 ans": "2:49.90",
+            "16 ans": "2:47.14",
+            "17 ans": "2:44.37"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:38.85",
+              "bonus": "2:46.79"
+            },
+            "13 ans": {
+              "qualification": "2:31.94",
+              "bonus": "2:39.54"
+            },
+            "14 ans": {
+              "qualification": "2:27.45",
+              "bonus": "2:34.83"
+            },
+            "15 ans": {
+              "qualification": "2:25.38",
+              "bonus": "2:32.65"
+            },
+            "16 ans": {
+              "qualification": "2:22.96",
+              "bonus": "2:27.25"
+            },
+            "17 ans +": {
+              "qualification": "2:21.93",
+              "bonus": "2:26.19"
+            }
+          }
+        },
+        "400m QNI": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "5:11.69",
+            "B_17_ans_plus": "5:46.00"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "6:53.62",
+            "13 ans": "6:29.99",
+            "14 ans": "6:15.21",
+            "15 ans": "6:09.31",
+            "16 ans": "6:03.40",
+            "17 ans": "5:57.49"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "5:45.67",
+              "bonus": "5:56.04"
+            },
+            "13 ans": {
+              "qualification": "5:30.90",
+              "bonus": "5:40.83"
+            },
+            "14 ans": {
+              "qualification": "5:21.30",
+              "bonus": "5:30.94"
+            },
+            "15 ans": {
+              "qualification": "5:16.86",
+              "bonus": "5:26.37"
+            },
+            "16 ans": {
+              "qualification": "5:11.69",
+              "bonus": "5:21.05"
+            },
+            "17 ans +": {
+              "qualification": "5:09.48",
+              "bonus": "5:18.76"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sexe": "femmes",
+      "bassin": "50m",
+      "epreuves": {
+        "50m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "27.29",
+            "B_17_ans_plus": "31.49"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "36.57",
+            "13 ans": "34.42",
+            "14 ans": "33.08",
+            "15 ans": "32.54",
+            "16 ans": "32.00",
+            "17 ans": "31.46"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "30.39",
+              "bonus": "31.91"
+            },
+            "13 ans": {
+              "qualification": "29.04",
+              "bonus": "30.49"
+            },
+            "14 ans": {
+              "qualification": "28.17",
+              "bonus": "29.58"
+            },
+            "15 ans": {
+              "qualification": "27.76",
+              "bonus": "29.15"
+            },
+            "16 ans": {
+              "qualification": "27.29",
+              "bonus": "28.11"
+            },
+            "17 ans +": {
+              "qualification": "27.09",
+              "bonus": "27.90"
+            }
+          }
+        },
+        "100m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "59.87",
+            "B_17_ans_plus": "1:07.75"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:19.83",
+            "13 ans": "1:15.20",
+            "14 ans": "1:12.31",
+            "15 ans": "1:11.15",
+            "16 ans": "1:10.00",
+            "17 ans": "1:08.84"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:06.53",
+              "bonus": "1:09.85"
+            },
+            "13 ans": {
+              "qualification": "1:03.63",
+              "bonus": "1:06.82"
+            },
+            "14 ans": {
+              "qualification": "1:01.75",
+              "bonus": "1:04.84"
+            },
+            "15 ans": {
+              "qualification": "1:00.89",
+              "bonus": "1:03.93"
+            },
+            "16 ans": {
+              "qualification": "59.87",
+              "bonus": "1:01.67"
+            },
+            "17 ans +": {
+              "qualification": "59.44",
+              "bonus": "1:01.22"
+            }
+          }
+        },
+        "200m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:10.01",
+            "B_17_ans_plus": "2:27.11"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "2:53.35",
+            "13 ans": "2:43.30",
+            "14 ans": "2:37.02",
+            "15 ans": "2:34.50",
+            "16 ans": "2:31.99",
+            "17 ans": "2:29.48"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:24.46",
+              "bonus": "2:31.68"
+            },
+            "13 ans": {
+              "qualification": "2:18.17",
+              "bonus": "2:25.08"
+            },
+            "14 ans": {
+              "qualification": "2:14.09",
+              "bonus": "2:20.80"
+            },
+            "15 ans": {
+              "qualification": "2:12.21",
+              "bonus": "2:18.82"
+            },
+            "16 ans": {
+              "qualification": "2:10.01",
+              "bonus": "2:13.91"
+            },
+            "17 ans +": {
+              "qualification": "2:09.07",
+              "bonus": "2:12.94"
+            }
+          }
+        },
+        "400m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "4:41.74",
+            "B_17_ans_plus": "5:12.76"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "6:13.88",
+            "13 ans": "5:52.51",
+            "14 ans": "5:39.16",
+            "15 ans": "5:33.82",
+            "16 ans": "5:28.48",
+            "17 ans": "5:23.14"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "5:12.46",
+              "bonus": "5:21.83"
+            },
+            "13 ans": {
+              "qualification": "4:59.10",
+              "bonus": "5:08.08"
+            },
+            "14 ans": {
+              "qualification": "4:50.42",
+              "bonus": "4:59.14"
+            },
+            "15 ans": {
+              "qualification": "4:46.42",
+              "bonus": "4:55.01"
+            },
+            "16 ans": {
+              "qualification": "4:41.74",
+              "bonus": "4:50.20"
+            },
+            "17 ans +": {
+              "qualification": "4:39.74",
+              "bonus": "4:48.13"
+            }
+          }
+        },
+        "800m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "9:40.52",
+            "B_17_ans_plus": "10:49.30"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "12:50.36",
+            "13 ans": "12:06.34",
+            "14 ans": "11:38.83",
+            "15 ans": "11:27.82",
+            "16 ans": "11:16.82",
+            "17 ans": "11:05.81"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "10:43.80",
+              "bonus": "11:03.12"
+            },
+            "13 ans": {
+              "qualification": "10:16.29",
+              "bonus": "10:34.78"
+            },
+            "14 ans": {
+              "qualification": "9:58.41",
+              "bonus": "10:16.36"
+            },
+            "15 ans": {
+              "qualification": "9:50.15",
+              "bonus": "10:07.86"
+            },
+            "16 ans": {
+              "qualification": "9:40.52",
+              "bonus": "9:57.94"
+            },
+            "17 ans +": {
+              "qualification": "9:36.39",
+              "bonus": "9:53.69"
+            }
+          }
+        },
+        "1500m libre": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "18:36.38",
+            "B_17_ans_plus": "20:48.66"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "24:41.46",
+            "13 ans": "23:16.80",
+            "14 ans": "22:23.89",
+            "15 ans": "22:02.73",
+            "16 ans": "21:41.57",
+            "17 ans": "21:20.40"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "20:38.08",
+              "bonus": "21:15.22"
+            },
+            "13 ans": {
+              "qualification": "19:45.17",
+              "bonus": "20:20.72"
+            },
+            "14 ans": {
+              "qualification": "19:10.78",
+              "bonus": "19:45.30"
+            },
+            "15 ans": {
+              "qualification": "18:54.90",
+              "bonus": "19:28.95"
+            },
+            "16 ans": {
+              "qualification": "18:36.38",
+              "bonus": "19:09.88"
+            },
+            "17 ans +": {
+              "qualification": "18:28.45",
+              "bonus": "19:01.70"
+            }
+          }
+        },
+        "50m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "31.11",
+            "B_17_ans_plus": "35.90"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "41.69",
+            "13 ans": "39.24",
+            "14 ans": "37.70",
+            "15 ans": "37.09",
+            "16 ans": "36.48",
+            "17 ans": "35.86"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "34.64",
+              "bonus": "36.37"
+            },
+            "13 ans": {
+              "qualification": "33.10",
+              "bonus": "34.76"
+            },
+            "14 ans": {
+              "qualification": "32.11",
+              "bonus": "33.71"
+            },
+            "15 ans": {
+              "qualification": "31.65",
+              "bonus": "33.23"
+            },
+            "16 ans": {
+              "qualification": "31.11",
+              "bonus": "32.05"
+            },
+            "17 ans +": {
+              "qualification": "30.88",
+              "bonus": "31.81"
+            }
+          }
+        },
+        "100m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:07.32",
+            "B_17_ans_plus": "1:16.18"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:29.77",
+            "13 ans": "1:24.56",
+            "14 ans": "1:21.31",
+            "15 ans": "1:20.01",
+            "16 ans": "1:18.71",
+            "17 ans": "1:17.41"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:14.81",
+              "bonus": "1:18.55"
+            },
+            "13 ans": {
+              "qualification": "1:11.55",
+              "bonus": "1:15.13"
+            },
+            "14 ans": {
+              "qualification": "1:09.44",
+              "bonus": "1:12.91"
+            },
+            "15 ans": {
+              "qualification": "1:08.46",
+              "bonus": "1:11.89"
+            },
+            "16 ans": {
+              "qualification": "1:07.32",
+              "bonus": "1:09.34"
+            },
+            "17 ans +": {
+              "qualification": "1:06.84",
+              "bonus": "1:08.84"
+            }
+          }
+        },
+        "200m dos": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:28.67",
+            "B_17_ans_plus": "2:45.04"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:17.29",
+            "13 ans": "3:06.01",
+            "14 ans": "2:58.97",
+            "15 ans": "2:56.15",
+            "16 ans": "2:53.33",
+            "17 ans": "2:50.51"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:44.88",
+              "bonus": "2:53.12"
+            },
+            "13 ans": {
+              "qualification": "2:37.83",
+              "bonus": "2:45.72"
+            },
+            "14 ans": {
+              "qualification": "2:33.25",
+              "bonus": "2:40.91"
+            },
+            "15 ans": {
+              "qualification": "2:31.14",
+              "bonus": "2:38.69"
+            },
+            "16 ans": {
+              "qualification": "2:28.67",
+              "bonus": "2:33.13"
+            },
+            "17 ans +": {
+              "qualification": "2:27.61",
+              "bonus": "2:32.04"
+            }
+          }
+        },
+        "50m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "34.64",
+            "B_17_ans_plus": "39.97"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "46.42",
+            "13 ans": "43.68",
+            "14 ans": "41.98",
+            "15 ans": "41.30",
+            "16 ans": "40.61",
+            "17 ans": "39.93"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "38.57",
+              "bonus": "40.49"
+            },
+            "13 ans": {
+              "qualification": "36.86",
+              "bonus": "38.70"
+            },
+            "14 ans": {
+              "qualification": "35.75",
+              "bonus": "37.54"
+            },
+            "15 ans": {
+              "qualification": "35.24",
+              "bonus": "37.00"
+            },
+            "16 ans": {
+              "qualification": "34.64",
+              "bonus": "35.68"
+            },
+            "17 ans +": {
+              "qualification": "34.38",
+              "bonus": "35.42"
+            }
+          }
+        },
+        "100m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:17.53",
+            "B_17_ans_plus": "1:26.65"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:42.10",
+            "13 ans": "1:36.18",
+            "14 ans": "1:33.64",
+            "15 ans": "1:32.14",
+            "16 ans": "1:30.64",
+            "17 ans": "1:29.15"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:25.08",
+              "bonus": "1:29.34"
+            },
+            "13 ans": {
+              "qualification": "1:21.38",
+              "bonus": "1:25.45"
+            },
+            "14 ans": {
+              "qualification": "1:19.97",
+              "bonus": "1:23.97"
+            },
+            "15 ans": {
+              "qualification": "1:18.85",
+              "bonus": "1:22.79"
+            },
+            "16 ans": {
+              "qualification": "1:17.53",
+              "bonus": "1:19.86"
+            },
+            "17 ans +": {
+              "qualification": "1:16.97",
+              "bonus": "1:19.28"
+            }
+          }
+        },
+        "200m brasse": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:51.74",
+            "B_17_ans_plus": "3:08.28"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:45.08",
+            "13 ans": "3:32.22",
+            "14 ans": "3:26.74",
+            "15 ans": "3:23.48",
+            "16 ans": "3:20.22",
+            "17 ans": "3:16.97"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "3:08.10",
+              "bonus": "3:17.50"
+            },
+            "13 ans": {
+              "qualification": "3:00.06",
+              "bonus": "3:09.06"
+            },
+            "14 ans": {
+              "qualification": "2:57.03",
+              "bonus": "3:05.88"
+            },
+            "15 ans": {
+              "qualification": "2:54.59",
+              "bonus": "3:03.31"
+            },
+            "16 ans": {
+              "qualification": "2:51.74",
+              "bonus": "2:56.89"
+            },
+            "17 ans +": {
+              "qualification": "2:50.52",
+              "bonus": "2:55.63"
+            }
+          }
+        },
+        "50m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "29.16",
+            "B_17_ans_plus": "33.64"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "39.07",
+            "13 ans": "36.77",
+            "14 ans": "35.33",
+            "15 ans": "34.76",
+            "16 ans": "34.19",
+            "17 ans": "33.61"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "32.46",
+              "bonus": "34.08"
+            },
+            "13 ans": {
+              "qualification": "31.03",
+              "bonus": "32.58"
+            },
+            "14 ans": {
+              "qualification": "30.09",
+              "bonus": "31.60"
+            },
+            "15 ans": {
+              "qualification": "29.66",
+              "bonus": "31.14"
+            },
+            "16 ans": {
+              "qualification": "29.16",
+              "bonus": "30.03"
+            },
+            "17 ans +": {
+              "qualification": "28.94",
+              "bonus": "29.81"
+            }
+          }
+        },
+        "100m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "1:07.21",
+            "B_17_ans_plus": "1:14.01"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "1:29.61",
+            "13 ans": "1:24.41",
+            "14 ans": "1:21.17",
+            "15 ans": "1:19.87",
+            "16 ans": "1:18.57",
+            "17 ans": "1:17.27"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "1:14.67",
+              "bonus": "1:18.41"
+            },
+            "13 ans": {
+              "qualification": "1:11.43",
+              "bonus": "1:15.00"
+            },
+            "14 ans": {
+              "qualification": "1:09.32",
+              "bonus": "1:12.78"
+            },
+            "15 ans": {
+              "qualification": "1:08.34",
+              "bonus": "1:11.76"
+            },
+            "16 ans": {
+              "qualification": "1:07.21",
+              "bonus": "1:09.22"
+            },
+            "17 ans +": {
+              "qualification": "1:06.72",
+              "bonus": "1:08.72"
+            }
+          }
+        },
+        "200m papillon": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:33.39",
+            "B_17_ans_plus": "2:45.71"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:23.55",
+            "13 ans": "3:11.92",
+            "14 ans": "3:04.65",
+            "15 ans": "3:01.74",
+            "16 ans": "2:58.83",
+            "17 ans": "2:55.93"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:50.11",
+              "bonus": "2:58.62"
+            },
+            "13 ans": {
+              "qualification": "2:42.84",
+              "bonus": "2:50.98"
+            },
+            "14 ans": {
+              "qualification": "2:38.12",
+              "bonus": "2:46.02"
+            },
+            "15 ans": {
+              "qualification": "2:35.93",
+              "bonus": "2:43.73"
+            },
+            "16 ans": {
+              "qualification": "2:33.39",
+              "bonus": "2:37.99"
+            },
+            "17 ans +": {
+              "qualification": "2:32.30",
+              "bonus": "2:36.87"
+            }
+          }
+        },
+        "200m QNI": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "2:27.39",
+            "B_17_ans_plus": "2:46.77"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "3:16.51",
+            "13 ans": "3:05.12",
+            "14 ans": "2:58.00",
+            "15 ans": "2:55.15",
+            "16 ans": "2:52.31",
+            "17 ans": "2:49.46"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "2:43.76",
+              "bonus": "2:51.95"
+            },
+            "13 ans": {
+              "qualification": "2:36.64",
+              "bonus": "2:44.47"
+            },
+            "14 ans": {
+              "qualification": "2:32.01",
+              "bonus": "2:39.61"
+            },
+            "15 ans": {
+              "qualification": "2:29.88",
+              "bonus": "2:37.37"
+            },
+            "16 ans": {
+              "qualification": "2:27.39",
+              "bonus": "2:31.81"
+            },
+            "17 ans +": {
+              "qualification": "2:26.32",
+              "bonus": "2:30.71"
+            }
+          }
+        },
+        "400m QNI": {
+          "Coupe_du_Quebec": {
+            "A_Ouvert": "5:21.33",
+            "B_17_ans_plus": "5:56.70"
+          },
+          "Coupe_Espoir": {
+            "12 ans -": "7:06.42",
+            "13 ans": "6:42.05",
+            "14 ans": "6:26.82",
+            "15 ans": "6:20.73",
+            "16 ans": "6:14.64",
+            "17 ans": "6:08.54"
+          },
+          "Championnat_quebecois": {
+            "12 ans -": {
+              "qualification": "5:56.36",
+              "bonus": "6:07.05"
+            },
+            "13 ans": {
+              "qualification": "5:41.13",
+              "bonus": "5:51.37"
+            },
+            "14 ans": {
+              "qualification": "5:31.23",
+              "bonus": "5:41.17"
+            },
+            "15 ans": {
+              "qualification": "5:26.66",
+              "bonus": "5:36.46"
+            },
+            "16 ans": {
+              "qualification": "5:21.33",
+              "bonus": "5:30.97"
+            },
+            "17 ans +": {
+              "qualification": "5:19.05",
+              "bonus": "5:28.62"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "mini_coupe": {
+    "sexes": [
+      "garcons",
+      "filles"
+    ],
+    "bassin": "25m",
+    "epreuves": {
+      "50m dos": {
+        "8 ans -": "Temps prouvé",
+        "9 ans": "0:55.00",
+        "10 ans": "0:50.00",
+        "11 ans": null,
+        "12 ans": null
+      },
+      "100m dos": {
+        "8 ans -": null,
+        "9 ans": null,
+        "10 ans": null,
+        "11 ans": "1:45.00",
+        "12 ans": "1:35.00"
+      },
+      "50m brasse": {
+        "8 ans -": "Temps prouvé",
+        "9 ans": "1:00.00",
+        "10 ans": "0:55.00",
+        "11 ans": null,
+        "12 ans": null
+      },
+      "100m brasse": {
+        "8 ans -": null,
+        "9 ans": null,
+        "10 ans": null,
+        "11 ans": "1:55.00",
+        "12 ans": "1:45.00"
+      },
+      "50m papillon": {
+        "8 ans -": "Temps prouvé",
+        "9 ans": "1:00.00",
+        "10 ans": "0:55.00",
+        "11 ans": "0:50.00",
+        "12 ans": "0:45.00"
+      }
+    }
+  },
+  "grand_prix_du_quebec": {
+    "statut": "À venir / To be confirmed"
+  }
+}

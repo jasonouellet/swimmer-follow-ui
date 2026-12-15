@@ -1,0 +1,415 @@
+{
+  "source_file": "Normes-2026-2028-de-Natation-Canada-01.29.2026.pdf",
+  "titre": "Normes 2025-2028 de Natation Canada",
+  "mise_a_jour": "2026-01-23",
+  "bassin": "50m",
+  "notes": [
+    "Essais - GB seulement - Essais canadiens de natation (âge en date du 31 décembre)",
+    "Essais PB - Uniquement pour les nageurs participant aux Championnats Usport",
+    "Essais juniors - GB seulement - Les années de naissance seront déterminées en fonction des exigences de sélection d'une année donnée",
+    "Essais en eau libre - En partenariat avec USA Swimming (voir dossier d'information de la compétition)",
+    "Les normes seront révisées tous les ans en août."
+  ],
+  "categories": {
+    "femmes": {
+      "50 L": {
+        "Essais": {
+          "Senior": "26.30",
+          "Usport_PB": "25.50",
+          "Junior": "26.88"
+        },
+        "Omnium_canadien": {
+          "PB": "26.36",
+          "GB": "27.15"
+        }
+      },
+      "100 L": {
+        "Essais": {
+          "Senior": "56.79",
+          "Usport_PB": "55.19",
+          "Junior": "58.30"
+        },
+        "Omnium_canadien": {
+          "PB": "56.61",
+          "GB": "58.31"
+        }
+      },
+      "200 L": {
+        "Essais": {
+          "Senior": "2:03.73",
+          "Usport_PB": "2:00.39",
+          "Junior": "2:06.68"
+        },
+        "Omnium_canadien": {
+          "PB": "2:02.47",
+          "GB": "2:06.14"
+        }
+      },
+      "400 L": {
+        "Essais": {
+          "Senior": "4:22.57",
+          "Usport_PB": "4:16.17",
+          "Junior": "4:26.87"
+        },
+        "Omnium_canadien": {
+          "PB": "4:21.15",
+          "GB": "4:28.98"
+        }
+      },
+      "800 L": {
+        "Essais": {
+          "Senior": "9:06.54",
+          "Usport_PB": "8:53.74",
+          "Junior": "9:14.67"
+        },
+        "Omnium_canadien": {
+          "PB": "9:02.58",
+          "GB": "9:18.86"
+        }
+      },
+      "1500 L": {
+        "Essais": {
+          "Senior": "17:41.18",
+          "Usport_PB": null,
+          "Junior": "17:48.37"
+        },
+        "Omnium_canadien": {
+          "PB": "17:36.18",
+          "GB": "18:07.87"
+        }
+      },
+      "50 D": {
+        "Essais": {
+          "Senior": "30.16",
+          "Usport_PB": "28.96",
+          "Junior": "30.58"
+        },
+        "Omnium_canadien": {
+          "PB": "29.96",
+          "GB": "30.86"
+        }
+      },
+      "100 D": {
+        "Essais": {
+          "Senior": "1:03.80",
+          "Usport_PB": "1:01.40",
+          "Junior": "1:05.39"
+        },
+        "Omnium_canadien": {
+          "PB": "1:03.64",
+          "GB": "1:05.55"
+        }
+      },
+      "200 D": {
+        "Essais": {
+          "Senior": "2:19.21",
+          "Usport_PB": "2:14.41",
+          "Junior": "2:21.82"
+        },
+        "Omnium_canadien": {
+          "PB": "2:17.89",
+          "GB": "2:22.03"
+        }
+      },
+      "50 B": {
+        "Essais": {
+          "Senior": "33.48",
+          "Usport_PB": "32.48",
+          "Junior": "33.95"
+        },
+        "Omnium_canadien": {
+          "PB": "33.26",
+          "GB": "34.26"
+        }
+      },
+      "100 B": {
+        "Essais": {
+          "Senior": "1:12.46",
+          "Usport_PB": "1:10.46",
+          "Junior": "1:14.37"
+        },
+        "Omnium_canadien": {
+          "PB": "1:12.29",
+          "GB": "1:14.46"
+        }
+      },
+      "200 B": {
+        "Essais": {
+          "Senior": "2:37.81",
+          "Usport_PB": "2:33.74",
+          "Junior": "2:41.47"
+        },
+        "Omnium_canadien": {
+          "PB": "2:37.33",
+          "GB": "2:42.05"
+        }
+      },
+      "50 P": {
+        "Essais": {
+          "Senior": "28.13",
+          "Usport_PB": "27.43",
+          "Junior": "28.68"
+        },
+        "Omnium_canadien": {
+          "PB": "27.94",
+          "GB": "28.78"
+        }
+      },
+      "100 P": {
+        "Essais": {
+          "Senior": "1:02.26",
+          "Usport_PB": "1:00.54",
+          "Junior": "1:03.43"
+        },
+        "Omnium_canadien": {
+          "PB": "1:01.95",
+          "GB": "1:03.81"
+        }
+      },
+      "200 P": {
+        "Essais": {
+          "Senior": "2:19.43",
+          "Usport_PB": "2:16.63",
+          "Junior": "2:21.61"
+        },
+        "Omnium_canadien": {
+          "PB": "2:17.87",
+          "GB": "2:22.01"
+        }
+      },
+      "100 QNI": {
+        "Essais": {
+          "Senior": null,
+          "Usport_PB": null,
+          "Junior": null
+        },
+        "Omnium_canadien": {
+          "PB": null,
+          "GB": null
+        }
+      },
+      "200 QNI": {
+        "Essais": {
+          "Senior": "2:19.92",
+          "Usport_PB": "2:16.72",
+          "Junior": "2:23.27"
+        },
+        "Omnium_canadien": {
+          "PB": "2:20.19",
+          "GB": "2:24.40"
+        }
+      },
+      "400 QNI": {
+        "Essais": {
+          "Senior": "5:00.92",
+          "Usport_PB": "4:54.23",
+          "Junior": "5:05.36"
+        },
+        "Omnium_canadien": {
+          "PB": "4:57.84",
+          "GB": "5:06.78"
+        }
+      }
+    },
+    "hommes": {
+      "50 L": {
+        "Essais": {
+          "Senior": "23.27",
+          "Usport_PB": "22.59",
+          "Junior": "24.34"
+        },
+        "Omnium_canadien": {
+          "PB": "23.42",
+          "GB": "24.12"
+        }
+      },
+      "100 L": {
+        "Essais": {
+          "Senior": "51.09",
+          "Usport_PB": "49.6",
+          "Junior": "53.09"
+        },
+        "Omnium_canadien": {
+          "PB": "51.07",
+          "GB": "52.60"
+        }
+      },
+      "200 L": {
+        "Essais": {
+          "Senior": "1:53.00",
+          "Usport_PB": "1:49.71",
+          "Junior": "1:56.47"
+        },
+        "Omnium_canadien": {
+          "PB": "1:51.62",
+          "GB": "1:54.97"
+        }
+      },
+      "400 L": {
+        "Essais": {
+          "Senior": "4:01.69",
+          "Usport_PB": "3:54.65",
+          "Junior": "4:08.73"
+        },
+        "Omnium_canadien": {
+          "PB": "3:59.01",
+          "GB": "4:06.18"
+        }
+      },
+      "800 L": {
+        "Essais": {
+          "Senior": "8:26.89",
+          "Usport_PB": null,
+          "Junior": "8:39.36"
+        },
+        "Omnium_canadien": {
+          "PB": "8:27.93",
+          "GB": "8:43.17"
+        }
+      },
+      "1500 L": {
+        "Essais": {
+          "Senior": "16:18.02",
+          "Usport_PB": "15:49.53",
+          "Junior": "16:31.79"
+        },
+        "Omnium_canadien": {
+          "PB": "16:06.66",
+          "GB": "16:35.66"
+        }
+      },
+      "50 D": {
+        "Essais": {
+          "Senior": "27.22",
+          "Usport_PB": "26.43",
+          "Junior": "27.88"
+        },
+        "Omnium_canadien": {
+          "PB": "27.09",
+          "GB": "27.90"
+        }
+      },
+      "100 D": {
+        "Essais": {
+          "Senior": "57.91",
+          "Usport_PB": "56.22",
+          "Junior": "59.8"
+        },
+        "Omnium_canadien": {
+          "PB": "57.89",
+          "GB": "59.63"
+        }
+      },
+      "200 D": {
+        "Essais": {
+          "Senior": "2:07.75",
+          "Usport_PB": "2:04.03",
+          "Junior": "2:11.31"
+        },
+        "Omnium_canadien": {
+          "PB": "2:06.13",
+          "GB": "2:09.91"
+        }
+      },
+      "50 B": {
+        "Essais": {
+          "Senior": "29.38",
+          "Usport_PB": "28.52",
+          "Junior": "30.36"
+        },
+        "Omnium_canadien": {
+          "PB": "29.41",
+          "GB": "30.29"
+        }
+      },
+      "100 B": {
+        "Essais": {
+          "Senior": "1:04.42",
+          "Usport_PB": "1:02.54",
+          "Junior": "1:06.86"
+        },
+        "Omnium_canadien": {
+          "PB": "1:04.36",
+          "GB": "1:06.29"
+        }
+      },
+      "200 B": {
+        "Essais": {
+          "Senior": "2:22.10",
+          "Usport_PB": "2:17.96",
+          "Junior": "2:26.22"
+        },
+        "Omnium_canadien": {
+          "PB": "2:20.41",
+          "GB": "2:24.62"
+        }
+      },
+      "50 P": {
+        "Essais": {
+          "Senior": "25.19",
+          "Usport_PB": "24.46",
+          "Junior": "26.05"
+        },
+        "Omnium_canadien": {
+          "PB": "25.14",
+          "GB": "25.89"
+        }
+      },
+      "100 P": {
+        "Essais": {
+          "Senior": "55.28",
+          "Usport_PB": "53.67",
+          "Junior": "57.29"
+        },
+        "Omnium_canadien": {
+          "PB": "55.30",
+          "GB": "56.96"
+        }
+      },
+      "200 P": {
+        "Essais": {
+          "Senior": "2:06.39",
+          "Usport_PB": "2:02.71",
+          "Junior": "2:09.70"
+        },
+        "Omnium_canadien": {
+          "PB": "2:04.34",
+          "GB": "2:08.07"
+        }
+      },
+      "100 QNI": {
+        "Essais": {
+          "Senior": null,
+          "Usport_PB": null,
+          "Junior": null
+        },
+        "Omnium_canadien": {
+          "PB": null,
+          "GB": null
+        }
+      },
+      "200 QNI": {
+        "Essais": {
+          "Senior": "2:07.63",
+          "Usport_PB": "2:03.91",
+          "Junior": "2:12.20"
+        },
+        "Omnium_canadien": {
+          "PB": "2:06.94",
+          "GB": "2:10.75"
+        }
+      },
+      "400 QNI": {
+        "Essais": {
+          "Senior": "4:36.96",
+          "Usport_PB": "4:28.89",
+          "Junior": "4:44.47"
+        },
+        "Omnium_canadien": {
+          "PB": "4:33.61",
+          "GB": "4:41.82"
+        }
+      }
+    }
+  }
+}
