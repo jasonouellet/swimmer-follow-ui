@@ -4,9 +4,13 @@ import type { FormEvent } from 'react'
 import { compare, compareImprovements, events, formatTime, highestReachedProgram, improvementPercent, overviewFor, parseTime, poolForProgramSelection, programs, standardFor, supportsPool } from './standards'
 import type { Comparison, Pool, Program, Sex } from './standards'
 import { competitionAgeForYear, elapsedCalendarDays, isCalendarDate } from './dates'
-import { decodeSwimmerList, decodeSyncedProfile } from './sync'
+import { decodeSyncedProfile } from './sync'
 import type { Results, SwimmerSummary } from './sync'
+import { fetchApiProfile, fetchSwimmers } from './swimmer-api'
+import type { ApiProfile } from './swimmer-api'
 import './App.css'
+
+const apiBaseUrl = ''
 
 const statusLabels: Record<Comparison['status'], string> = {
   reached: 'Atteint', upcoming: 'À venir', missing: 'Sans temps', unavailable: 'Non disponible', proven: 'Temps prouvé',
@@ -54,7 +58,7 @@ function StandardsReference({ filters, onChange, reachedProgram, hasValidProfile
         <label>ÂGE DU RÉFÉRENTIEL<input type="number" min="1" max="100" value={age} onChange={(e) => onChange({ age: e.target.value })} /></label>
         <label>BASSIN DU RÉFÉRENTIEL<select value={pool} onChange={(e) => onChange({ pool: e.target.value as Pool })}><option value="25m" disabled={!supportsPool(program, '25m')}>25 m</option><option value="50m" disabled={!supportsPool(program, '50m')}>50 m</option></select></label>
       </div>
-      <p className="reference-note">{!hasValidProfileAge ? 'Saisissez un âge de compétition valide dans le profil pour proposer un standard selon les temps du nageur.' : reachedProgram ? `Standard proposé selon les temps du nageur : ${programs.find((item) => item.value === reachedProgram)!.label} (${pool}).` : 'Aucun standard chiffré atteint dans ce bassin ; le standard choisi est conservé.'}</p>
+      <p className="reference-note">{!hasValidProfileAge ? 'Saisissez une catégorie et un âge de compétition valide dans le profil pour proposer un standard selon les temps du nageur.' : reachedProgram ? `Standard proposé selon les temps du nageur : ${programs.find((item) => item.value === reachedProgram)!.label} (${pool}).` : 'Aucun standard chiffré atteint dans ce bassin ; le standard choisi est conservé.'}</p>
       <p className="reference-note">{selectedProgram.note} · Vérifiez les règles d’admissibilité et la validité des normes.</p>
       {!validAge && <div className="age-notice">Saisissez un âge valide pour consulter les standards.</div>}
       <div className="reference-grid">{events.map((event) => <div className="reference-item" key={event}><span>{eventParts(event).distance} {eventParts(event).stroke}</span><strong>{standardFor(event, sex, Number(age), pool, program) ?? '—'}</strong></div>)}</div>
@@ -66,7 +70,7 @@ function App() {
   const [page, setPage] = useState<Page>(pageFromHash)
   const [name, setName] = useState('')
   const [athleteId, setAthleteId] = useState('')
-  const [sex, setSex] = useState<Sex>('femmes')
+  const [sex, setSex] = useState<Sex | ''>('femmes')
   const [age, setAge] = useState('')
   const [pool, setPool] = useState<Pool>('25m')
   const [program, setProgram] = useState<Program>('espoir')
@@ -76,6 +80,7 @@ function App() {
   const [selectedId, setSelectedId] = useState('')
   const [listLoading, setListLoading] = useState(true)
   const [listError, setListError] = useState('')
+  const [listNotice, setListNotice] = useState('')
   const [invalidIds, setInvalidIds] = useState<string[]>([])
   const listRequest = useRef(0)
   const [editing, setEditing] = useState(false)
@@ -88,8 +93,10 @@ function App() {
   const [selections, setSelections] = useState<Record<string, string[]>>({})
   const [syncing, setSyncing] = useState(false)
   const [syncMessage, setSyncMessage] = useState('')
+  const [syncWarning, setSyncWarning] = useState(false)
   const [syncError, setSyncError] = useState('')
-  const [dataPeriod, setDataPeriod] = useState('alltime')
+  const [dataPeriod, setDataPeriod] = useState<string | null>('alltime')
+  const [dataSource, setDataSource] = useState<'manuel' | 'local' | 'api'>('manuel')
 
   useEffect(() => {
     function updatePage() {
@@ -106,19 +113,18 @@ function App() {
 
   const loadSwimmers = useCallback((signal?: AbortSignal) => {
     const requestId = ++listRequest.current
-    return fetch('/api/swimmers', { signal }).then(async (response) => {
-      if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
-        throw new Error('Impossible de charger la liste des nageurs. Vérifiez le serveur local.')
-      }
-      const data: unknown = await response.json()
-      return decodeSwimmerList(data)
-    }).then((list) => {
+    return fetchSwimmers(apiBaseUrl, signal).then((list) => {
       if (!signal?.aborted && requestId === listRequest.current) {
         setSwimmers(list.swimmers)
         setInvalidIds(list.invalidIds)
+        setListError('')
+        setListNotice(list.notice)
       }
     }).catch((error: unknown) => {
-      if (!signal?.aborted && requestId === listRequest.current) setListError(error instanceof TypeError ? 'Impossible de joindre le serveur local. Démarrez l’application avec npm run dev.' : error instanceof Error ? error.message : 'Impossible de charger la liste des nageurs.')
+      if (!signal?.aborted && requestId === listRequest.current) {
+        setListNotice('')
+        setListError(error instanceof Error ? error.message : 'Impossible de charger la liste des nageurs.')
+      }
     }).finally(() => {
       if (!signal?.aborted && requestId === listRequest.current) setListLoading(false)
     })
@@ -148,22 +154,23 @@ function App() {
   function refreshSwimmers() {
     setListLoading(true)
     setListError('')
+    setListNotice('')
     return loadSwimmers()
   }
 
   const selectedProgram = programs.find((item) => item.value === program)!
   const validAge = isValidAge(age)
-  const reachedProgram = useMemo(() => highestReachedProgram(
+  const reachedProgram = useMemo(() => sex ? highestReachedProgram(
     Object.entries(results[referenceFilters.pool]).map(([event, result]) => ({ event, time: result.time })),
     sex, Number(age), referenceFilters.pool,
-  ), [results, sex, age, referenceFilters.pool])
-  const comparisons = useMemo(() => events.map((item) => compare(item, results[pool][item]?.time ?? '', standardFor(item, sex, Number(age), pool, program))), [results, pool, sex, age, program])
+  ) : null, [results, sex, age, referenceFilters.pool])
+  const comparisons = useMemo(() => events.map((item) => compare(item, results[pool][item]?.time ?? '', sex ? standardFor(item, sex, Number(age), pool, program) : null)), [results, pool, sex, age, program])
   const measured = comparisons.filter((item) => item.bestTime !== null)
   const reached = measured.filter((item) => item.status === 'reached' || item.status === 'proven')
   const upcoming = measured.filter((item) => item.status === 'upcoming')
   const next = [...upcoming].sort((a, b) => (a.gap ?? Infinity) - (b.gap ?? Infinity))[0]
   const visible = filter === 'all' ? comparisons : comparisons.filter((item) => filter === 'reached' ? item.status === 'reached' || item.status === 'proven' : item.status === 'upcoming')
-  const overview = measured.map((item) => ({ ...item, standards: overviewFor(item.event, item.best, sex, Number(age), pool) }))
+  const overview = measured.map((item) => ({ ...item, standards: sex ? overviewFor(item.event, item.best, sex, Number(age), pool) : { reached: [], next: [] } }))
   const selectionKey = `${pool}:${program}`
   const selectedEvents = selections[selectionKey] ?? []
   const ranked = comparisons
@@ -173,10 +180,10 @@ function App() {
   function updateReferenceDefaults(changes: Partial<ReferenceFilters>, nextResults = results, nextSex = sex, nextAge = age) {
     setReferenceFilters((previous) => {
       const updated = { ...previous, ...changes }
-      const reached = highestReachedProgram(
+      const reached = nextSex ? highestReachedProgram(
         Object.entries(nextResults[updated.pool]).map(([item, result]) => ({ event: item, time: result.time })),
         nextSex, Number(nextAge), updated.pool,
-      )
+      ) : null
       return reached ? { ...updated, program: reached } : updated
     })
   }
@@ -215,8 +222,10 @@ function App() {
     setTimeDate('')
     setSelections({})
     setSyncMessage('')
+    setSyncWarning(false)
     setSyncError('')
     setDataPeriod('alltime')
+    setDataSource('manuel')
   }
 
   function removeTime(item: string) {
@@ -239,42 +248,67 @@ function App() {
   const validId = /^\d{1,20}$/.test(safeId)
 
   async function loadSwimmer(method: 'GET' | 'POST', id = safeId, confirmReplacement = true) {
-    if (!/^\d{1,20}$/.test(id) || syncing) return
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(id) || (method === 'POST' && !/^\d{1,20}$/.test(id)) || syncing) return
     if (confirmReplacement && (name.trim() || age || Object.keys(results['25m']).length || Object.keys(results['50m']).length || Object.values(selections).some((items) => items.length)) &&
       !window.confirm('Cette action remplacera le profil, les temps et la sélection affichés. Continuer ?')) return
     setSyncing(true)
     setSyncMessage('')
+    setSyncWarning(false)
     setSyncError('')
     try {
-      let response: Response
-      try {
-        response = await fetch(`/api/swimmers/${id}`, { method, headers: method === 'POST' ? { 'Content-Type': 'application/json' } : undefined })
-      } catch {
-        throw new Error('Impossible de joindre le serveur local. Démarrez l’application avec npm run dev, puis rechargez la page.')
+      async function loadLocal(): Promise<ApiProfile> {
+        if (!/^\d{1,20}$/.test(id)) throw new Error('Aucun fichier local ne peut correspondre à cet identifiant API.')
+        let response: Response
+        try {
+          response = await fetch(`/api/swimmers/${id}`, { method, headers: method === 'POST' ? { 'Content-Type': 'application/json' } : undefined })
+        } catch {
+          throw new Error('Impossible de joindre le serveur local. Démarrez l’application avec npm run dev, puis rechargez la page.')
+        }
+        if (!response.headers.get('content-type')?.includes('application/json')) {
+          throw new Error('Service de synchronisation indisponible. Démarrez l’application avec npm run dev ou npm run preview sur cette machine.')
+        }
+        const data: unknown = await response.json()
+        if (!response.ok) {
+          const message = typeof data === 'object' && data !== null && 'error' in data && typeof data.error === 'string' ? data.error : 'La synchronisation a échoué.'
+          throw new Error(message)
+        }
+        const local = decodeSyncedProfile(data, id)
+        return { ...local, warnings: local.ignored ? [`${local.ignored} résultat(s) non comparables ignorés (temps de passage, épreuves ou bassins non pris en charge).`] : [] }
       }
-      if (!response.headers.get('content-type')?.includes('application/json')) {
-        throw new Error('Service de synchronisation indisponible. Démarrez l’application avec npm run dev ou npm run preview sur cette machine.')
+      let profile: ApiProfile
+      let source: 'api' | 'local' = 'local'
+      let apiError = ''
+      if (method === 'GET') {
+        try {
+          profile = await fetchApiProfile(apiBaseUrl, id)
+          source = 'api'
+        } catch (error) {
+          apiError = error instanceof Error ? error.message : 'Erreur inconnue.'
+          try {
+            profile = await loadLocal()
+          } catch (localError) {
+            throw new Error(`API nageurs indisponible : ${apiError} ${localError instanceof Error ? localError.message : 'Chargement local impossible.'}`)
+          }
+        }
+      } else {
+        profile = await loadLocal()
       }
-      const data: unknown = await response.json()
-      if (!response.ok) {
-        const message = typeof data === 'object' && data !== null && 'error' in data && typeof data.error === 'string' ? data.error : 'La synchronisation a échoué.'
-        throw new Error(message)
-      }
-      const profile = decodeSyncedProfile(data, id)
       const currentYear = new Date().getFullYear()
-      const calculatedAge = competitionAgeForYear(profile.birthYear, currentYear)
+      const calculatedAge = profile.birthYear === null ? null : competitionAgeForYear(profile.birthYear, currentYear)
       const profileAge = calculatedAge === null ? '' : String(calculatedAge)
       setName(profile.name)
-      setAthleteId(id)
+      setAthleteId(/^\d{1,20}$/.test(id) ? id : '')
       setSelectedId(id)
       setSex(profile.sex)
       setAge(profileAge)
-      updateReferenceDefaults({ sex: profile.sex, age: profileAge }, profile.results, profile.sex, profileAge)
+      updateReferenceDefaults({ ...(profile.sex ? { sex: profile.sex } : {}), age: profileAge }, profile.results, profile.sex, profileAge)
       setResults(profile.results)
       setDataPeriod(profile.period)
+      setDataSource(source)
       setSelections({})
       setFilter('all')
-      setSyncMessage(`${method === 'POST' ? 'Synchronisé et enregistré' : 'Fichier JSON chargé'} · naissance ${profile.birthYear} · ${new Date(profile.syncedAt).toLocaleString('fr-CA')}. ${calculatedAge === null ? 'Impossible de calculer un âge valide ; saisissez l’âge applicable à la compétition.' : `Âge indicatif : ${calculatedAge} ans (${currentYear} moins l’année de naissance). Vérifiez l’âge applicable à la compétition.`}${profile.ignored ? ` ${profile.ignored} résultat(s) non comparables ignorés (temps de passage, épreuves ou bassins non pris en charge).` : ''}`)
+      setSyncWarning(Boolean(apiError || profile.warnings.length))
+      setSyncMessage(`${source === 'api' ? 'Profil API chargé' : method === 'POST' ? 'Synchronisé et enregistré localement' : 'Fichier JSON local chargé'} · naissance ${profile.birthYear ?? 'inconnue'} · ${profile.syncedAt ? new Date(profile.syncedAt).toLocaleString('fr-CA') : 'date de synchronisation inconnue'}. ${calculatedAge === null ? 'Impossible de calculer un âge valide ; saisissez l’âge applicable à la compétition.' : `Âge indicatif : ${calculatedAge} ans (${currentYear} moins l’année de naissance). Vérifiez l’âge applicable à la compétition.`} ${apiError ? `API nageurs indisponible : ${apiError} Données locales utilisées. ` : ''}${profile.warnings.join(' ')}`)
       if (method === 'POST') await refreshSwimmers()
     } catch (error) {
       setSyncError(error instanceof Error ? error.message : 'La synchronisation a échoué.')
@@ -303,31 +337,32 @@ function App() {
       </aside>
 
       <main className="main">
-        <header className="topbar"><div className="breadcrumb">Espace nageur <span>/</span> <strong>{pages[page].label}</strong></div><div className="top-actions"><span className="top-status"><span /> Données locales</span><a href="#aide" aria-label="À propos des données"><CircleHelp size={19} /></a></div></header>
+        <header className="topbar"><div className="breadcrumb">Espace nageur <span>/</span> <strong>{pages[page].label}</strong></div><div className="top-actions"><span className="top-status"><span /> {dataSource === 'api' ? 'Données API' : dataSource === 'local' ? 'Données locales' : 'Saisie manuelle'}</span><a href="#aide" aria-label="À propos des données"><CircleHelp size={19} /></a></div></header>
         <div className="content">
           <div className="page-heading"><div><div className="eyebrow"><span /> ESPACE NAGEUR</div><h1>{page === 'apercu' ? 'Chaque seconde compte' : pages[page].label}<span>.</span></h1><p>{pages[page].description}</p></div>{page === 'apercu' && <button className="button button-outline" onClick={startFresh} disabled={syncing}><Plus size={17} /> Nouveau nageur</button>}</div>
 
           <div className="swimmer-context">
           <div className="swimmer-picker"><label>NAGEUR ENREGISTRÉ<select value={selectedId} disabled={syncing || listLoading} onChange={(e) => { if (e.target.value) void loadSwimmer('GET', e.target.value, false) }}><option value="">{listLoading ? 'Chargement des nageurs…' : swimmers.length ? 'Sélectionnez un nageur' : 'Aucun nageur enregistré'}</option>{selectedId && !swimmers.some((swimmer) => swimmer.id === selectedId) && <option value={selectedId}>Profil chargé · {selectedId} (absent de la liste)</option>}{swimmers.map((swimmer) => <option key={swimmer.id} value={swimmer.id}>{swimmer.name} · {swimmer.id}</option>)}</select></label><button className="button button-outline" disabled={syncing || listLoading} onClick={() => void refreshSwimmers()}><RefreshCw size={15} /> Actualiser la liste</button></div>
           {listError && <div className="sync-feedback sync-error" role="alert">{listError}</div>}
+          {listNotice && <div className="sync-feedback sync-notice" role="status">{listNotice}</div>}
           {invalidIds.length > 0 && <div className="sync-feedback sync-error" role="alert">Fichiers de nageurs illisibles ou invalides : {invalidIds.join(', ')}. Corrigez-les, puis actualisez la liste.</div>}
           {syncError && <div className="sync-feedback sync-error" role="alert">{syncError}</div>}
-          {syncMessage && <div className="sync-feedback sync-success" role="status">{syncMessage}</div>}
-          {dataPeriod.startsWith('season:') && <div className="age-notice" role="note">Données limitées à la saison {dataPeriod.slice(7)} : les meilleurs temps affichés ne sont pas nécessairement les records à vie du nageur.</div>}
+          {syncMessage && <div className={`sync-feedback ${syncWarning ? 'sync-notice' : 'sync-success'}`} role="status">{syncMessage}</div>}
+          {dataPeriod !== 'alltime' && <div className="age-notice" role="note">{dataPeriod?.startsWith('season:') ? `Données limitées à la saison ${dataPeriod.slice(7)}` : dataPeriod ? `Période des données : ${dataPeriod}` : 'Période des données inconnue'} : les meilleurs temps affichés ne sont pas nécessairement les records à vie du nageur.</div>}
           </div>
 
           <div id="apercu" hidden={page !== 'apercu'}>
           <section className="profile-card" aria-label="Profil du nageur">
-            <div className="profile-identity"><div className="avatar-large">{name.trim() ? name.trim().split(/\s+/).slice(0, 2).map((part) => part[0].toUpperCase()).join('') : 'N'}</div><div><div className="profile-kicker">PROFIL DU NAGEUR <span>{selectedId ? 'ENREGISTRÉ' : 'SAISIE MANUELLE'}</span></div><input className="name-input" aria-label="Nom du nageur" placeholder="Nom du nageur" value={name} disabled={syncing} onChange={(e) => setName(e.target.value)} /><div className="profile-meta"><span><span className="dot" /> {selectedId ? 'Profil Swimrankings' : 'Profil manuel'}</span><span className="meta-divider" /><span>{age ? `${age} ans` : 'Âge à saisir'} · {sex === 'femmes' ? 'Féminin' : 'Masculin'}</span></div></div></div>
-            <div className="profile-controls"><label>CATÉGORIE<select value={sex} disabled={syncing} onChange={(e) => { const value = e.target.value as Sex; setSex(value); updateReferenceDefaults({ sex: value }, results, value) }}><option value="femmes">Féminin</option><option value="hommes">Masculin</option></select></label><label>ÂGE DE COMPÉTITION<input type="number" min="1" max="100" value={age} disabled={syncing} onChange={(e) => { const value = e.target.value; setAge(value); updateReferenceDefaults(isValidAge(value) ? { age: value } : {}, results, sex, value) }} /></label><label className="id-field">ID SWIMRANKINGS<div className="id-input"><input inputMode="numeric" placeholder="ex. 5799280" value={athleteId} disabled={syncing} onChange={(e) => { setAthleteId(e.target.value); setSyncMessage(''); setSyncError('') }} aria-invalid={safeId !== '' && !validId} />{validId && <a aria-label="Ouvrir le profil Swimrankings" href={`https://www.swimrankings.net/index.php?page=athleteDetail&athleteId=${safeId}`} target="_blank" rel="noreferrer"><ExternalLink size={16} /></a>}</div>{safeId !== '' && !validId && <span className="form-error">ID numérique requis (20 chiffres maximum)</span>}</label><div className="sync-buttons"><button className="button button-primary" disabled={!validId || syncing} onClick={() => void loadSwimmer('POST')}><RefreshCw size={15} /> {syncing ? 'Chargement…' : 'Synchroniser'}</button><button className="button button-outline" disabled={!validId || syncing} onClick={() => void loadSwimmer('GET')}>Charger</button></div></div>
+            <div className="profile-identity"><div className="avatar-large">{name.trim() ? name.trim().split(/\s+/).slice(0, 2).map((part) => part[0].toUpperCase()).join('') : 'N'}</div><div><div className="profile-kicker">PROFIL DU NAGEUR <span>{selectedId ? 'ENREGISTRÉ' : 'SAISIE MANUELLE'}</span></div><input className="name-input" aria-label="Nom du nageur" placeholder="Nom du nageur" value={name} disabled={syncing} onChange={(e) => setName(e.target.value)} /><div className="profile-meta"><span><span className="dot" /> {dataSource === 'api' ? 'Profil API' : selectedId ? 'Profil Swimrankings' : 'Profil manuel'}</span><span className="meta-divider" /><span>{age ? `${age} ans` : 'Âge à saisir'} · {sex === 'femmes' ? 'Féminin' : sex === 'hommes' ? 'Masculin' : 'Catégorie à saisir'}</span></div></div></div>
+            <div className="profile-controls"><label>CATÉGORIE<select value={sex} disabled={syncing} onChange={(e) => { const value = e.target.value as Sex | ''; setSex(value); updateReferenceDefaults(value ? { sex: value } : {}, results, value) }}><option value="">À sélectionner</option><option value="femmes">Féminin</option><option value="hommes">Masculin</option></select></label><label>ÂGE DE COMPÉTITION<input type="number" min="1" max="100" value={age} disabled={syncing} onChange={(e) => { const value = e.target.value; setAge(value); updateReferenceDefaults(isValidAge(value) ? { age: value } : {}, results, sex, value) }} /></label><label className="id-field">ID SWIMRANKINGS<div className="id-input"><input inputMode="numeric" placeholder="ex. 5799280" value={athleteId} disabled={syncing} onChange={(e) => { setAthleteId(e.target.value); setSyncMessage(''); setSyncError('') }} aria-invalid={safeId !== '' && !validId} />{validId && <a aria-label="Ouvrir le profil Swimrankings" href={`https://www.swimrankings.net/index.php?page=athleteDetail&athleteId=${safeId}`} target="_blank" rel="noreferrer"><ExternalLink size={16} /></a>}</div>{safeId !== '' && !validId && <span className="form-error">ID numérique requis (20 chiffres maximum)</span>}</label><div className="sync-buttons"><button className="button button-primary" disabled={!validId || syncing} onClick={() => void loadSwimmer('POST')}><RefreshCw size={15} /> {syncing ? 'Chargement…' : 'Synchroniser'}</button><button className="button button-outline" disabled={!validId || syncing} onClick={() => void loadSwimmer('GET')}>Charger</button></div></div>
           </section>
           <div className="section-title overview-heading"><div><div className="eyebrow muted">LA SITUATION EN UN COUP D’ŒIL</div><h2>Standards par épreuve</h2></div><div className="overview-actions"><div className="pool-toggle" aria-label="Bassin"><button className={pool === '25m' ? 'selected' : ''} disabled={!supportsPool(program, '25m')} onClick={() => setPool('25m')}>25 m</button><button className={pool === '50m' ? 'selected' : ''} disabled={!supportsPool(program, '50m')} onClick={() => setPool('50m')}>50 m</button></div><button className="button button-primary" disabled={syncing} onClick={() => { setEditing(true); setError('') }}><Plus size={17} /> Ajouter un temps</button></div></div>
           {(!supportsPool(program, '25m') || !supportsPool(program, '50m')) && <p className="pool-restriction">Bassin limité par « {selectedProgram.label} ». Changez de standard dans Planifier ou Performances pour choisir l’autre bassin.</p>}
           <section className="panel overview-panel" aria-label="Bilan global des standards">
             <div className="overview-intro"><p>Pour chaque meilleur temps : les standards atteints et le prochain seuil à franchir.</p><span className="context-tag"><span /> {pool === '25m' ? 'Petit bassin' : 'Grand bassin'}</span></div>
             <div className="table-scroll"><table className="overview-table"><thead><tr><th>ÉPREUVE</th><th>MEILLEUR TEMPS</th><th>STANDARDS ATTEINTS</th><th>PROCHAIN STANDARD</th><th>À GAGNER</th></tr></thead><tbody>
-              {overview.map((item) => <tr key={item.event}><td><div className="event-name"><span className="event-icon"><Waves size={16} /></span><span><strong>{eventParts(item.event).distance}</strong><small>{eventParts(item.event).stroke}</small></span></div></td><td className="time-cell">{item.best}</td><td><div className="standard-chips">{!validAge ? <span className="empty-cell">Âge requis</span> : item.standards.reached.length ? item.standards.reached.map((standard) => <span className="status status-reached" key={standard.program}><Check size={11} /> {standard.label} · {standard.time}</span>) : <span className="empty-cell">Aucun atteint</span>}</div></td><td>{!validAge ? <span className="empty-cell">Âge requis</span> : item.standards.next.length ? <div className="next-standard"><strong>{item.standards.next.map((standard) => standard.label).join(' / ')}</strong><small>{item.standards.next[0].time}</small></div> : <span className="empty-cell">Aucun seuil suivant</span>}</td><td>{item.standards.next.length ? <span className="gap-upcoming">+{formatTime(item.standards.next[0].gap)}</span> : <span className="empty-cell">—</span>}</td></tr>)}
-            </tbody></table>{overview.length === 0 && <div className="empty-state">Ajoutez un temps pour voir les standards atteints et les prochains objectifs.</div>}{!validAge && <div className="age-notice">Saisissez un âge de compétition valide pour comparer les standards.</div>}</div>
+              {overview.map((item) => <tr key={item.event}><td><div className="event-name"><span className="event-icon"><Waves size={16} /></span><span><strong>{eventParts(item.event).distance}</strong><small>{eventParts(item.event).stroke}</small></span></div></td><td className="time-cell">{item.best}{results[pool][item.event]?.split && <small className="split-note">Temps de passage</small>}</td><td><div className="standard-chips">{!validAge || !sex ? <span className="empty-cell">{!sex ? 'Catégorie requise' : 'Âge requis'}</span> : item.standards.reached.length ? item.standards.reached.map((standard) => <span className="status status-reached" key={standard.program}><Check size={11} /> {standard.label} · {standard.time}</span>) : <span className="empty-cell">Aucun atteint</span>}</div></td><td>{!validAge || !sex ? <span className="empty-cell">{!sex ? 'Catégorie requise' : 'Âge requis'}</span> : item.standards.next.length ? <div className="next-standard"><strong>{item.standards.next.map((standard) => standard.label).join(' / ')}</strong><small>{item.standards.next[0].time}</small></div> : <span className="empty-cell">Aucun seuil suivant</span>}</td><td>{item.standards.next.length ? <span className="gap-upcoming">+{formatTime(item.standards.next[0].gap)}</span> : <span className="empty-cell">—</span>}</td></tr>)}
+            </tbody></table>{overview.length === 0 && <div className="empty-state">Ajoutez un temps pour voir les standards atteints et les prochains objectifs.</div>}{(!validAge || !sex) && <div className="age-notice">Saisissez une catégorie et un âge de compétition valide pour comparer les standards.</div>}</div>
             <p className="overview-note"><Info size={14} /> Bilan indicatif : Mini Coupe (temps chiffrés), Coupe Espoir, Championnat québécois, Coupe du Québec, Omnium et Essais senior. Les archives, bonus, Essais junior et USport sont consultables dans le détail, mais exclus de ce bilan. Vérifiez toujours les conditions d’admissibilité.</p>
           </section>
           </div>
@@ -342,7 +377,7 @@ function App() {
               const improvement = improvementPercent(item)
               const date = results[pool][item.event]?.date
               const days = date ? elapsedCalendarDays(date, today) : null
-              return <label className={`planning-row ${selectedEvents.includes(item.event) ? 'is-selected' : ''}`} key={item.event}><input type="checkbox" disabled={syncing} checked={selectedEvents.includes(item.event)} onChange={() => toggleSelection(item.event)} /><span className="planning-event"><strong>{eventParts(item.event).distance} {eventParts(item.event).stroke}</strong><small>Meilleur temps : {item.best || 'non saisi'} · Standard : {item.standard || 'non disponible'}</small><small>Date du temps : {date && days !== null ? <><time dateTime={date}>{date}</time> ({days < 0 ? `dans ${-days}` : days} jour{Math.abs(days) !== 1 ? 's' : ''})</> : 'non disponible'}</small></span><span className={`status status-${item.status}`}><span />{statusLabels[item.status]}</span><span className="planning-gap">{item.status === 'upcoming' && item.gap !== null ? <><strong>+{formatTime(item.gap)}</strong><small>à gagner</small></> : item.status === 'reached' && item.gap !== null ? <><strong className="gap-reached">−{formatTime(Math.abs(item.gap))}</strong><small>sous le standard</small></> : '—'}<small>{improvement === null ? 'Amélioration non calculable' : `${formatImprovement(improvement)} à améliorer`}</small></span></label>
+              return <label className={`planning-row ${selectedEvents.includes(item.event) ? 'is-selected' : ''}`} key={item.event}><input type="checkbox" disabled={syncing} checked={selectedEvents.includes(item.event)} onChange={() => toggleSelection(item.event)} /><span className="planning-event"><strong>{eventParts(item.event).distance} {eventParts(item.event).stroke}</strong><small>Meilleur temps : {item.best || 'non saisi'}{results[pool][item.event]?.split ? ' (temps de passage)' : ''} · Standard : {item.standard || 'non disponible'}</small><small>Date du temps : {date && days !== null ? <><time dateTime={date}>{date}</time> ({days < 0 ? `dans ${-days}` : days} jour{Math.abs(days) !== 1 ? 's' : ''})</> : 'non disponible'}</small></span><span className={`status status-${item.status}`}><span />{statusLabels[item.status]}</span><span className="planning-gap">{item.status === 'upcoming' && item.gap !== null ? <><strong>+{formatTime(item.gap)}</strong><small>à gagner</small></> : item.status === 'reached' && item.gap !== null ? <><strong className="gap-reached">−{formatTime(Math.abs(item.gap))}</strong><small>sous le standard</small></> : '—'}<small>{improvement === null ? 'Amélioration non calculable' : `${formatImprovement(improvement)} à améliorer`}</small></span></label>
             })}{ranked.length === 0 && <div className="empty-state">Ajoutez des temps pour classer les épreuves et préparer votre sélection.</div>}</div>
             <div className="planning-footer">Sélection propre au standard et au bassin choisis · conservée pendant cette session uniquement.</div>
           </section>
@@ -364,7 +399,7 @@ function App() {
               <div className="toolbar"><div className="tabs" aria-label="Filtrer les résultats"><button className={filter === 'all' ? 'selected' : ''} onClick={() => setFilter('all')}>Toutes <span>{comparisons.length}</span></button><button className={filter === 'reached' ? 'selected' : ''} onClick={() => setFilter('reached')}>Atteints</button><button className={filter === 'upcoming' ? 'selected' : ''} onClick={() => setFilter('upcoming')}>À venir</button></div></div>
               <div className="table-scroll"><table><thead><tr><th>ÉPREUVE</th><th>MEILLEUR TEMPS</th><th>STANDARD</th><th>ÉCART</th><th>STATUT</th><th><span className="sr-only">Actions</span></th></tr></thead><tbody>{visible.map((item) => {
                 const parts = eventParts(item.event)
-                return <tr key={item.event}><td><div className="event-name"><span className="event-icon"><Waves size={16} /></span><span><strong>{parts.distance}</strong><small>{parts.stroke}</small></span></div></td><td className={item.best ? 'time-cell' : 'empty-cell'}>{item.best || '—'}</td><td className={item.standard ? 'standard-cell' : 'empty-cell'}>{item.standard || '—'}</td><td>{item.gap !== null ? <span className={item.gap <= 0 ? 'gap-reached' : 'gap-upcoming'}>{item.gap <= 0 ? '−' : '+'}{formatTime(Math.abs(item.gap))}</span> : <span className="empty-cell">—</span>}</td><td><span className={`status status-${item.status}`}><span />{statusLabels[item.status]}</span></td><td>{item.best && <button className="remove-button" disabled={syncing} aria-label={`Supprimer le temps ${item.event}`} title="Supprimer ce temps" onClick={() => removeTime(item.event)}><X size={15} /></button>}</td></tr>
+                return <tr key={item.event}><td><div className="event-name"><span className="event-icon"><Waves size={16} /></span><span><strong>{parts.distance}</strong><small>{parts.stroke}</small></span></div></td><td className={item.best ? 'time-cell' : 'empty-cell'}>{item.best || '—'}{results[pool][item.event]?.split && <small className="split-note">Temps de passage</small>}</td><td className={item.standard ? 'standard-cell' : 'empty-cell'}>{item.standard || '—'}</td><td>{item.gap !== null ? <span className={item.gap <= 0 ? 'gap-reached' : 'gap-upcoming'}>{item.gap <= 0 ? '−' : '+'}{formatTime(Math.abs(item.gap))}</span> : <span className="empty-cell">—</span>}</td><td><span className={`status status-${item.status}`}><span />{statusLabels[item.status]}</span></td><td>{item.best && <button className="remove-button" disabled={syncing} aria-label={`Supprimer le temps ${item.event}`} title="Supprimer ce temps" onClick={() => removeTime(item.event)}><X size={15} /></button>}</td></tr>
               })}</tbody></table>{visible.length === 0 && <div className="empty-state">Aucune épreuve dans cette catégorie pour le moment.</div>}</div>
               <div className="table-footer"><span>{visible.length} épreuve{visible.length !== 1 ? 's' : ''} affichée{visible.length !== 1 ? 's' : ''}</span><span>Les temps sont exprimés en min:sec.cent</span></div>
             </section>
@@ -376,7 +411,7 @@ function App() {
             </div>
           </div>
           </div>
-          <div id="standards" hidden={page !== 'standards'}><StandardsReference filters={referenceFilters} onChange={(changes) => { if (changes.pool && !changes.program) updateReferenceDefaults(changes); else setReferenceFilters((previous) => ({ ...previous, ...changes })) }} reachedProgram={reachedProgram} hasValidProfileAge={validAge} /></div>
+          <div id="standards" hidden={page !== 'standards'}><StandardsReference filters={referenceFilters} onChange={(changes) => { if (changes.pool && !changes.program) updateReferenceDefaults(changes); else setReferenceFilters((previous) => ({ ...previous, ...changes })) }} reachedProgram={reachedProgram} hasValidProfileAge={validAge && !!sex} /></div>
           <footer className="footer"><span><Waves size={16} /> swimtrack <span>· Fait pour les nageurs qui visent plus loin.</span></span><span>Les petits progrès font les grandes performances. <span>✦</span></span></footer>
         </div>
       </main>

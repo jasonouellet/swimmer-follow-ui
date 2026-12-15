@@ -2,7 +2,7 @@ import { events, parseTime } from './standards.ts'
 import type { Pool, Sex } from './standards.ts'
 import { isCalendarDate } from './dates.ts'
 
-export type Results = Record<Pool, Record<string, { time: string; date: string | null }>>
+export type Results = Record<Pool, Record<string, { time: string; date: string | null; split?: boolean; sourceEvent?: string | null }>>
 
 export type SyncedProfile = {
   name: string
