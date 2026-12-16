@@ -2755,10 +2755,7 @@
     }
   ],
   "mini_coupe": {
-    "sexes": [
-      "garcons",
-      "filles"
-    ],
+    "sexes": ["garcons", "filles"],
     "bassin": "25m",
     "epreuves": {
       "50m dos": {

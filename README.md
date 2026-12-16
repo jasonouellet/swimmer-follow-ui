@@ -31,6 +31,7 @@ Pour `npm run dev` et `npm run preview`, `DEV_TLS_CERT_FILE` et `DEV_TLS_KEY_FIL
 - `npm run dev` : démarre le serveur de développement.
 - `npm run build` : vérifie les types et produit le build de production.
 - `npm run lint` : vérifie le code avec Oxlint.
+- `npm run lint -- --fix` : corrige automatiquement les problèmes pris en charge par Oxlint.
 - `npm run preview` : prévisualise le build de production.
 - `node --test tests/*.test.ts tests/*.test.mjs` : exécute les tests (Node.js 22.18 ou plus récent).
 

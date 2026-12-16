@@ -1,0 +1,40 @@
+repos:
+  # 1. Contrôles génériques rapides et hygiène Git
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0 # À vérifier pour la dernière version stable
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+        exclude: ^tsconfig.*\.json$ # tsconfig autorise souvent les commentaires (JSONC)
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ['--maxkb=500']
+      - id: detect-private-key
+
+  # 2. Hooks locaux exécutant vos outils Node du projet
+  - repo: local
+    hooks:
+      - id: oxlint
+        name: oxlint
+        entry: npx --no-install oxlint --fix
+        language: system
+        types_or: [javascript, jsx, ts, tsx]
+        require_serial: true
+
+      - id: prettier
+        name: prettier
+        entry: npx prettier --write --ignore-unknown
+        language: system
+        types_or: [javascript, jsx, ts, tsx, json, css, scss, markdown, html, yaml]
+        exclude: ^(package-lock\.json|pnpm-lock\.yaml|yarn\.lock)$
+        require_serial: true
+
+      # Optionnel : vérification des types TypeScript (à déplacer en pre-push si le projet grossit)
+      - id: tsc
+        name: typecheck
+        entry: npx tsc --noEmit
+        language: system
+        types_or: [ts, tsx]
+        pass_filenames: false
