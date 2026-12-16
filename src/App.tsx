@@ -621,12 +621,12 @@ function App() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <a className="brand" href="#apercu" aria-label="Swimtrack, accueil">
+        <a className="brand" href="#apercu" aria-label="SwimPulse, accueil">
           <span className="brand-icon">
             <Waves size={22} strokeWidth={2.5} />
           </span>
           <span>
-            swim<span>track</span>
+            Swim<span>Pulse</span>
             <small>LE SUIVI QUI FAIT AVANCER</small>
           </span>
         </a>
@@ -666,7 +666,7 @@ function App() {
             <span className="side-help-icon">
               <Sparkles size={17} />
             </span>
-            <strong>Chaque seconde compte.</strong>
+            <strong>Chaque seconde compte — sur le bloc comme à l'entraînement.</strong>
             <p>Un objectif à la fois, chaque longueur vous rapproche du prochain.</p>
           </div>
           <div className="side-footer">
@@ -708,7 +708,9 @@ function App() {
                 <span /> ESPACE NAGEUR
               </div>
               <h1>
-                {page === 'apercu' ? 'Chaque seconde compte' : pages[page].label}
+                {page === 'apercu'
+                  ? "Chaque seconde compte — sur le bloc comme à l'entraînement"
+                  : pages[page].label}
                 <span>.</span>
               </h1>
               <p>{pages[page].description}</p>
@@ -1524,7 +1526,7 @@ function App() {
           </div>
           <footer className="footer">
             <span>
-              <Waves size={16} /> swimtrack{' '}
+              <Waves size={16} /> SwimPulse{' '}
               <span>· Fait pour les nageurs qui visent plus loin.</span>
             </span>
             <span>

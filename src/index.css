@@ -1,52 +1,89 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 :root {
-  font-family: 'DM Sans', sans-serif;
-  color: #142d40;
-  background: #f5f8fa;
+  --font-display: 'Plus Jakarta Sans', Outfit, Manrope, sans-serif;
+  --font-body: Inter, 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+
+  --bg-night: #091326;
+  --accent-aqua: #00d4ff;
+  --bg-pearl: #f5f8fb;
+  --surface-white: #ffffff;
+
+  --text-primary: var(--bg-night);
+  --bg-app: var(--bg-pearl);
+  --focus-ring: #009ec2;
+
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-app);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
-* {
+
+:root[data-theme='dark'] {
+  --text-primary: var(--bg-pearl);
+  --bg-app: var(--bg-night);
+  --focus-ring: var(--accent-aqua);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
+
 html {
   overflow-x: hidden;
 }
+
 body {
   margin: 0;
   min-width: 320px;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-app);
 }
+
 button,
 input,
 select {
   font: inherit;
 }
+
 button,
 a,
 select {
   cursor: pointer;
 }
+
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #65c5cb;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
+
 button {
   border: 0;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 h1,
 h2,
 p {
   margin: 0;
 }
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
